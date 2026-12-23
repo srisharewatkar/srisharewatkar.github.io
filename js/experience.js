@@ -21,7 +21,7 @@
 
   items.forEach(function (xp) {
     const isCurrent = SITE.isPresent(xp.end);
-    const dwgNo = "XP-" + String(chrono.indexOf(xp) + 1).padStart(3, "0");
+    const dwgNo = "EXP-" + String(chrono.indexOf(xp) + 1).padStart(3, "0");
     const card = el("article", "xp-card reveal" + (isCurrent ? " is-current" : ""));
 
     const head = el("header", "xp-head");
@@ -33,9 +33,9 @@
     const block = el("dl", "xp-titleblock");
     [
       ["DWG", dwgNo],
-      ["DATE", xp.start + " → " + xp.end],
+      ["DATE", xp.start + " - " + xp.end],
       ["LOC", xp.location],
-      ["STATUS", isCurrent ? "ACTIVE" : "RELEASED"],
+      ["STATUS", isCurrent ? "CURRENT" : "PAST"],
     ].forEach(function (pair) {
       const cell = el("div", "xp-tb-cell" + (pair[0] === "STATUS" ? " xp-status" : ""));
       cell.appendChild(el("dt", null, pair[0]));

@@ -39,7 +39,7 @@
   --font-body:   'Century Gothic', 'CenturyGothic', 'Questrial', 'Segoe UI', sans-serif;
   /* osifont: ISO 3098 engineering-drawing lettering, for labels & annotations */
   --font-tech:   'osifont', 'Century Gothic', 'Questrial', sans-serif;
-  --stroke:      1.5px;
+  --stroke:      2px;
 }
 
 /* =====================================================================
