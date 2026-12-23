@@ -1,0 +1,7 @@
+# Keeps project text and photos out of search results.
+# project.html is NOT blocked here on purpose: search engines have to open it
+# to see its "noindex" tag. Blocking it would let the bare link be listed.
+User-agent: *
+Disallow: /data/projects/
+Disallow: /data/writeups/
+Disallow: /images/projects/

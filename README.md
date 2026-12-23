@@ -44,6 +44,12 @@ write-up in `data/writeups/<name>.js` (same file name).
   problem (missing field, unreadable date, typo with line number, or a file
   listed but not found).
 
+### Search engines
+The home page can appear in search results; project pages can't (`noindex` in
+`project.html`), and `robots.txt` keeps crawlers away from project text and
+photos. Don't add `project.html` to `robots.txt`: crawlers must open it to see
+the `noindex`.
+
 ### Before publishing a change
 Run `node bump-version.js`, then commit and push. It changes the `?v=...` on the
 file links so returning visitors don't see new pages with old saved styles.

@@ -120,6 +120,7 @@
     if (!errs.length) return;
     const box = document.createElement("div");
     box.className = "data-error";
+    box.setAttribute("data-nosnippet", ""); // never quoted in search results
     const title = document.createElement("strong");
     title.textContent = "Some " + kind + " couldn't be loaded:";
     box.appendChild(title);
