@@ -50,7 +50,7 @@
     if (p.image) card.appendChild(photo(p, n));
 
     const body = el("div", "pj-body");
-    body.appendChild(el("p", "pj-meta", "PRJ-" + String(n).padStart(3, "0") + "  ·  " + p.context + "  ·  " + yearRange(p)));
+    body.appendChild(el("p", "pj-meta", "PRJ-" + String(n).padStart(3, "0") + "  |  " + p.context + "  |  " + yearRange(p)));
     const h3 = el("h3", "pj-title");
     const page = el("a", "pj-open", p.title); // stretched in CSS to cover the whole card
     page.href = "project.html?p=" + encodeURIComponent(p.slug);
@@ -97,12 +97,12 @@
     }
 
     if (p.link && p.link.url) {
-      const a = el("a", "pj-link", (p.link.label || "Details") + " →");
+      const a = el("a", "pj-link", (p.link.label || "Details") + " ");
       a.href = p.link.url;
       body.appendChild(a);
     }
 
-    const more = el("span", "pj-more", "View project →");
+    const more = el("span", "pj-more", "View project");
     more.setAttribute("aria-hidden", "true");
     const foot = el("div", "pj-foot");
     foot.appendChild(more);
@@ -156,7 +156,7 @@
       card.hidden = !match;
       if (match) shown++;
     });
-    status.textContent = "Showing " + shown + " of " + cards.length + (tag ? " tagged " + tag : "") + " · newest first";
+    status.textContent = "Showing " + shown + " of " + cards.length + (tag ? " tagged " + tag : "") + " | newest first";
     if (fromCard && tag) filterFold.set(true); // show which tag is on, and how to clear it
     if (fromCard) bar.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   }
