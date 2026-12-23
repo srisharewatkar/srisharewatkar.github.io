@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" width="400" height="240">
+  <!-- Animated line sketch for a project card. Replace this file with your own animation (see animations/README.md). -->
+  <title>Heated metal rod and the temperature falling along its length</title>
+  <style>
+    /* ---- Line types (drafting conventions) ---- */
+    .dv    { fill: none; stroke: #161616; stroke-linecap: round; stroke-linejoin: round; }
+    .d-obj { stroke-width: 2.2; }                                   /* object line   */
+    .d-hid { stroke-width: 1.1; stroke-dasharray: 5 3; stroke-linecap: butt; }        /* hidden line   */
+    .d-ctr { stroke-width: .7;  stroke-dasharray: 14 3 2 3; stroke-linecap: butt; }   /* center line   */
+    .d-dim { stroke-width: .8; }                                    /* dimension     */
+    .d-txt { font-family: 'Century Gothic', 'Segoe UI', sans-serif; font-size: 8px;
+             letter-spacing: .08em; fill: #161616; }                /* lettering     */
+    .arrowhead { fill: #161616; }
+
+    /* ---- Animation: object lines "ink" in, everything else fades in ----
+       Each element's start time is its inline style="--d:0.8s" (seconds). */
+    .d-obj { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0;   /* hidden until its turn */
+             animation: ink .65s cubic-bezier(.45, 0, .3, 1) forwards; animation-delay: var(--d, 0s); }
+    .d-hid, .d-ctr, .d-dim, .d-txt {
+             opacity: 0; animation: appear .45s ease-out forwards; animation-delay: var(--d, 0s); }
+    @keyframes ink    { from { opacity: 1; stroke-dashoffset: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
+    @keyframes appear { to { opacity: 1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; }
+    }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="arrowhead" d="M0,1.5 L10,5 L0,8.5 z"/>
+    </marker>
+  </defs>
+  <path class="dv d-obj" pathLength="1" style="--d:0.1s" d="M44,14 H180 V30 H44 Z"/>
+  <path class="dv d-obj" pathLength="1" style="--d:0.4s" d="M30,8 H44 V36 H30 Z"/>
+  <path class="dv d-dim" style="--d:0.7s"  d="M34,12 V32"/>
+  <path class="dv d-dim" style="--d:0.7s"  d="M38,12 V32"/>
+  <path class="dv d-dim" style="--d:0.7s"  d="M42,12 V32"/>
+  <path class="dv d-dim" style="--d:1s"  d="M60,34 V40 M90,34 V40 M120,34 V40 M150,34 V40"/>
+  <path class="dv d-obj" pathLength="1" style="--d:0.8s" d="M40,46 V100 H188"/>
+  <path class="dv d-obj" pathLength="1" style="--d:1.4s;animation-duration:1.2s" d="M44.0,51.5 L46.3,53.1 L48.6,54.6 L50.9,56.1 L53.2,57.6 L55.5,59.0 L57.8,60.3 L60.1,61.6 L62.4,62.9 L64.7,64.1 L67.1,65.3 L69.4,66.5 L71.7,67.6 L74.0,68.6 L76.3,69.7 L78.6,70.6 L80.9,71.6 L83.2,72.5 L85.5,73.4 L87.8,74.3 L90.1,75.1 L92.4,75.9 L94.7,76.7 L97.0,77.4 L99.3,78.1 L101.6,78.8 L103.9,79.4 L106.2,80.1 L108.5,80.7 L110.8,81.3 L113.2,81.8 L115.5,82.4 L117.8,82.9 L120.1,83.4 L122.4,83.8 L124.7,84.3 L127.0,84.7 L129.3,85.1 L131.6,85.5 L133.9,85.9 L136.2,86.2 L138.5,86.5 L140.8,86.9 L143.1,87.1 L145.4,87.4 L147.7,87.7 L150.0,87.9 L152.3,88.1 L154.6,88.4 L156.9,88.5 L159.3,88.7 L161.6,88.9 L163.9,89.0 L166.2,89.2 L168.5,89.3 L170.8,89.4 L173.1,89.4 L175.4,89.5 L177.7,89.6 L180.0,89.6"/>
+  <text class="d-txt" style="--d:1.9s" x="56" y="53" text-anchor="start">67 °C</text>
+  <text class="d-txt" style="--d:2.1s" x="180" y="84" text-anchor="end">34 °C</text>
+  <text class="d-txt" style="--d:1.2s" x="188" y="111" text-anchor="end">304 STAINLESS ROD</text>
+</svg>

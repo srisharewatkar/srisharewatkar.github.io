@@ -1,307 +1,211 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light" data-bs-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Srisha Rewatkar</title>
   <meta name="author" content="Srisha Rewatkar">
   <meta name="description" content="Online Portfolio for Srisha Rewatkar, Mechanical and Aerospace Engineer">
-  <!--google fonts-->
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Quattrocento+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Quattrocento:wght@400;700&display=swap');
-    @import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css");
-  </style>
-  <!--Icons from Font Awesome-->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"> 
+  <!-- Apply saved / system theme before paint (avoids a flash) -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      var r = document.documentElement;
+      r.setAttribute("data-theme", t);
+      r.setAttribute("data-bs-theme", t);
+      r.classList.add("js");
+    })();
+  </script>
+  <!-- Fonts: Arvo (headings), Century Gothic / Questrial (body), osifont (drawing labels, loaded in style.css) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400&family=Questrial&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
   <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js"></script>
 </head>
 <body>
+  <!-- Shared SVG defs (dimension arrowhead) used by every drawing on the page -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path class="arrowhead" d="M0,1.5 L10,5 L0,8.5 z"/>
+      </marker>
+    </defs>
+  </svg>
+
     <div id='wrapper' class="container-fluid">
         <div class="row">
           <!-- Sidebar -->
-          <nav id='navsidebarContainer' class="navbar navbar-dark bg-dark flex-column
+          <nav id='navsidebarContainer' class="navbar flex-column
           col-md-3 col-lg-2 d-none d-md-flex position-fixed">
             <div class="d-flex justify-content-start pt-1">
-              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navsidebar" aria-controls="navsidebar" aria-expanded="false" 
+              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navsidebar" aria-controls="navsidebar" aria-expanded="false"
               aria-label="Toggle navigation" onclick="toggleSidebar()">
                 <span class="navbar-toggler-icon"></span>
               </button>
             </div>
             <div class="navsidebar d-flex collapse collapse-horizontal flex-column show justify-content-center align-items-center flex-grow-1">
-              <h4 class="py-3 text-center text-light">Srisha Rewatkar</h4>
+              <h4 class="py-3 text-center">Srisha Rewatkar</h4>
               <ul class="navbar-nav">
-                <li class="nav-item">
-                    <a href="#home" class="nav-link"><i class="bi bi-house"></i> Home</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#about" class="nav-link"><i class="bi bi-person"></i> About</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#exp" class="nav-link"><i class="bi bi-briefcase"></i> Experience</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#projects" class="nav-link"><i class="bi bi-folder"></i> Projects</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#blog" class="nav-link"><i class="bi bi-pencil-square"></i> Blog</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#contact" class="nav-link"><i class="bi bi-envelope"></i> Contact</a>
-                </li>
-            </ul>            
-            </div>  
-            <div class="navsidebar d-none collapse collapse-horizontal flex-column show justify-content-center align-items-center flex-grow-1">
-              <h4 class="py-3 text-center text-light">SR</h4>
-              <ul class="navbar-nav text-center">
-                  <li class="nav-item"> <a href="#home" class="nav-link"><i class="bi-house"></i></a> </li>
-                  <li class="nav-item"> <a href="#about" class="nav-link"><i class="bi-person"></i></a> </li>
-                  <li class="nav-item"> <a href="#exp" class="nav-link"><i class="bi-briefcase"></i></a> </li>
-                  <li class="nav-item"> <a href="#projects" class="nav-link"><i class="bi-folder"></i></a> </li>
-                  <li class="nav-item"> <a href="#blog" class="nav-link"><i class="bi-pencil-square"></i></a> </li>
-                  <li class="nav-item"> <a href="#contact" class="nav-link"><i class="bi-envelope"></i></a> </li>
-              </ul>                
-            </div>        
-          </nav>
-    
-          <!-- Mobile Navbar -->
-          <nav class="navbar fixed-top navbar-expand-md navbar-dark bg-dark d-md-none w-100">
-            <div class="container-fluid">
-              <h4 class="navbar-brand">Srisha Rewatkar</h4>
-              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mobileSidebar" aria-controls="mobileSidebar" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
+                <li class="nav-item"><a href="#home" class="nav-link"><i class="bi bi-house"></i> Home</a></li>
+                <li class="nav-item"><a href="#about" class="nav-link"><i class="bi bi-person"></i> About</a></li>
+                <li class="nav-item"><a href="#exp" class="nav-link"><i class="bi bi-briefcase"></i> Experience</a></li>
+                <li class="nav-item"><a href="#projects" class="nav-link"><i class="bi bi-folder"></i> Projects</a></li>
+                <li class="nav-item"><a href="#blog" class="nav-link"><i class="bi bi-pencil-square"></i> Blog</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link"><i class="bi bi-envelope"></i> Contact</a></li>
+              </ul>
+              <button type="button" class="theme-toggle mt-4" data-theme-toggle aria-label="Invert colors">
+                <i class="bi bi-circle-half"></i> Invert
               </button>
-    
+            </div>
+            <div class="navsidebar d-none collapse collapse-horizontal flex-column show justify-content-center align-items-center flex-grow-1">
+              <h4 class="py-3 text-center">SR</h4>
+              <ul class="navbar-nav text-center">
+                  <li class="nav-item"> <a href="#home" class="nav-link" aria-label="Home"><i class="bi-house"></i></a> </li>
+                  <li class="nav-item"> <a href="#about" class="nav-link" aria-label="About"><i class="bi-person"></i></a> </li>
+                  <li class="nav-item"> <a href="#exp" class="nav-link" aria-label="Experience"><i class="bi-briefcase"></i></a> </li>
+                  <li class="nav-item"> <a href="#projects" class="nav-link" aria-label="Projects"><i class="bi-folder"></i></a> </li>
+                  <li class="nav-item"> <a href="#blog" class="nav-link" aria-label="Blog"><i class="bi-pencil-square"></i></a> </li>
+                  <li class="nav-item"> <a href="#contact" class="nav-link" aria-label="Contact"><i class="bi-envelope"></i></a> </li>
+              </ul>
+              <button type="button" class="theme-toggle theme-toggle--icon mt-4" data-theme-toggle aria-label="Invert colors">
+                <i class="bi bi-circle-half"></i>
+              </button>
+            </div>
+          </nav>
+
+          <!-- Mobile Navbar -->
+          <nav class="navbar fixed-top navbar-expand-md d-md-none w-100" id="mobileNav">
+            <div class="container-fluid">
+              <h4 class="navbar-brand mb-0">Srisha Rewatkar</h4>
+              <div class="d-flex align-items-center gap-2">
+                <button type="button" class="theme-toggle theme-toggle--icon" data-theme-toggle aria-label="Invert colors">
+                  <i class="bi bi-circle-half"></i>
+                </button>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mobileSidebar" aria-controls="mobileSidebar" aria-expanded="false" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon"></span>
+                </button>
+              </div>
               <div class="collapse navbar-collapse text-center" id="mobileSidebar">
                 <ul class="navbar-nav">
                   <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
                   <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
-                  <li class="nav-item"> <a href="#exp" class="nav-link">Experience</a> </li>
+                  <li class="nav-item"><a href="#exp" class="nav-link">Experience</a></li>
                   <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
                   <li class="nav-item"><a href="#blog" class="nav-link">Blog</a></li>
                   <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
                 </ul>
               </div>
             </div>
-          </nav>        
+          </nav>
+
           <!-- Main Content -->
-          <main id="maincont" class="col offset-0 offset-md-3 offset-lg-2 px-4 px-xl-5">
-            <section id="home" class="mt-3 mt-md-0">
-                <div class="mt-4 row align-items-center ">
-                  <div class="col-md-8 text-center">
-                        <div>
-                          <!-- <p class="h5"> Hey there!</p> -->
-                          <h1>Srisha Rewatkar</h1>
-                          <p class="h5">Mechanical Engineer &<br>Computer/Data Scientist</p>
-                        </div>
-                        <!--div class="row"-->
-                        <div>
-                          <a href="docs/SrishaR-MechE-Resume.pdf" class="btn btn-primary m-1" download="SrishaRewatkar_Resume.pdf">
-                              <i class="fas fa-download"></i> Download my Resume
-                          </a>
-                          <a href="docs/SrishaRCV.pdf" class="btn btn-primary m-1" download="SrishaRewatkar_CV.pdf">
-                              <i class="fas fa-download"></i> Download my CV
-                          </a>
-                        </div>
-                        <!--/div-->
+          <main id="maincont" class="col offset-0 offset-md-3 offset-lg-2 px-3 px-md-4 px-xl-5">
+
+            <!-- ============ HERO: a drawing sheet ============ -->
+            <section id="home">
+              <div class="sheet">
+                <div class="zones zones-top" aria-hidden="true"><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+                <div class="zones zones-bottom" aria-hidden="true"><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+                <div class="zones zones-left" aria-hidden="true"><span>D</span><span>C</span><span>B</span><span>A</span></div>
+                <div class="zones zones-right" aria-hidden="true"><span>D</span><span>C</span><span>B</span><span>A</span></div>
+
+                <div class="sheet-inner">
+                  <div class="hero-text">
+                    <p class="hero-kicker">DWG. NO. SR-001 &nbsp;—&nbsp; GENERAL ARRANGEMENT</p>
+                    <h1 class="hero-name" data-lines="Srisha|Rewatkar"><span class="name-text">Srisha<br>Rewatkar</span></h1>
+                    <p class="hero-sub">Mechanical Engineer <span class="sep">·</span> Data Science</p>
+                    <div class="hero-actions">
+                      <a href="docs/SrishaR-MechE-Resume.pdf" class="btn-ink" download="SrishaRewatkar_Resume.pdf">
+                        <i class="fas fa-download"></i> Resume
+                      </a>
+                      <a href="#projects" class="btn-ink btn-ink--ghost">
+                        <i class="bi bi-arrow-down"></i> Projects
+                      </a>
+                    </div>
+                    <p class="hero-note">Note 1: click the name to redraw it.</p>
                   </div>
-                  <div class="col-md-4 text-center mt-3 mt-md-0"> 
-                    <img id="headshot" src="images/SrishaR.jpg" class ="img-fluid rounded-circle">
-                  </div>  
+
+                  <!-- Title block -->
+                  <dl class="title-block">
+                    <div class="tb-wide"><dt>Title</dt><dd>Portfolio — General Arrangement</dd></div>
+                    <div><dt>Drawn</dt><dd>S. Rewatkar</dd></div>
+                    <div><dt>Scale</dt><dd>1:1</dd></div>
+                    <div><dt>Sheet</dt><dd>1 of 1</dd></div>
+                    <div><dt>Dwg No.</dt><dd>SR-001</dd></div>
+                    <div class="tb-proj">
+                      <dt>Projection</dt>
+                      <dd>
+                        <svg viewBox="0 0 44 20" width="44" height="20" aria-label="Third angle projection symbol">
+                          <path class="dv" d="M3,3 L23,7 L23,13 L3,17 Z"/>
+                          <circle class="dv" cx="35" cy="10" r="7"/>
+                          <circle class="dv" cx="35" cy="10" r="3.5"/>
+                          <path class="dv d-ctr-sm" d="M0,10H26 M27,10H44 M35,1V19"/>
+                        </svg>
+                      </dd>
+                    </div>
+                  </dl>
                 </div>
+              </div>
             </section>
-            
-            <section class="my-4" id="about">
-              <h1 class="text-center text-md-start">About</h1>        
-                <p>Hey! I'm a 3rd year Mechanical Engineering and Computer Science student 
-                    at the University of California, Berkeley. I'm interested in the Aerospace, Automotive, and Mechatronics sector!</p>
-                <p> I think all my interest have one thing in common: How do we understand the world around us?</p>
-                <p> At Berkeley, I've had the opportunity to be involved in Physics, Astrophysics, Software Engineering, 
-                    and Data Science along with my Mechanical Engineering Curriculum!</p>
-                <p> Feel free to check out some of my projects!</p>
+
+            <!-- ============ ABOUT ============ -->
+            <section class="my-5" id="about">
+              <h2 class="fcf"><span class="fcf-cell">⟂</span><span class="fcf-cell">0.02</span><span class="fcf-cell">A</span><span class="fcf-title">About</span></h2>
+              <div class="about-grid">
+                <div>
+                  <p>Hey! I'm a Mechanical Engineering M.S. student at the University of California, Berkeley
+                      (expected 2027), where I also earned a B.S. in Mechanical Engineering and a B.A. in Data Science.</p>
+                  <p>I'm interested in the Aerospace, Automotive, and Mechatronics sectors, and I think all my interests
+                      have one thing in common: How do we understand the world around us?</p>
+                  <p>That question has taken me from building a radio telescope out of a TV dish, to leading the
+                      aerodynamics team on Berkeley's Formula SAE Electric car, to writing ground software for NASA's COSI
+                      satellite. Most recently, I've worked on hybrid powertrain testing at Mercedes-Benz R&amp;D and
+                      manufacturing engineering at Divergent Technologies.</p>
+                  <p>My work spans design, simulation, manufacturing, and data. Feel free to check out some of my projects!</p>
+                </div>
+                <figure class="detail">
+                  <div class="detail-ring">
+                    <img id="headshot" src="images/SrishaR.jpg" alt="Srisha Rewatkar">
+                  </div>
+                  <figcaption>Detail A<br><span>Scale 2:1</span></figcaption>
+                </figure>
+              </div>
             </section>
 
-            <!-- <section class="d-flex text-center text-md-start">
-              <div class="d-none d-md-flex flexdropdown">
-                <i class="bi-arrow-down-circle h1"></i>
-              </div>
-              <div class="px-4 flexsectiondeets">
-                <h1><a class="h1" data-bs-toggle="collapse" href="#about" aria-expanded="false" aria-controls="about">About</a></h1>
-                <div id="about" class="collapse show mb-5 text-center text-md-start">
-                <p>Hey! I'm a 3rd year Mechanical Engineering and Computer Science student 
-                    at the University of California, Berkeley. I'm interested in the Aerospace, Automotive, and Mechatronics sector!</p>
-                <p> I think all my interest have one thing in common: How do we understand the world around us?</p>
-                <p> At Berkeley, I've had the opportunity to be involved in Physics, Astrophysics, Software Engineering, 
-                    and Data Science along with my Mechanical Engineering Curriculum!</p>
-                <p> Feel free to check out some of my projects!</p>
-              </div>
-              </div>
-            </section> -->
-
-            <section class="my-4" id="exp">
-              <h1 class="text-center text-md-start">Relevant Experience</h1>      
-              <div class="card p-3 mb-3">
-                <div class="row">
-                  <div class="col-lg-8 text-center text-md-start">
-                    <h3 class="fw-bold">Mahindra Automotive North America</h3>                  
-                    <p class="mb-lg-2 mb-0"><strong>Body, Closures, and GSM Intern</strong></p>
-                    <p class="text-muted d-lg-none">Auburn Hills, MI | May 2024 – July 2024</p>          
-                  </div>
-                  <div class="col-lg-4 d-none d-lg-block">        
-                      <p class="text-muted text-end mb-0">May 2024 – July 2024</p>          
-                      <p class="text-muted text-end">Auburn Hills, MI</p>
-                  </div>        
-                </div>            
-                <ul>
-                      <li>Improved ergonomics of inner door handle using ergonomic principles to improve user interaction and 
-                        accessibility as per vehicle ergonomic standards.</li>
-                      <li>Analyzed inner door handle through FEA and first-principle analysis to minimize costs while retaining performance.</li>
-                      <li>Refined designs of components (drain hose) using CATIA GSD - surface modelling to eliminate interferences in assembly.</li>
-                      <li>Optimized structural integrity of Body-in-White (BIW), using A2MAC1 and Caresoft Iceberg benchmarking tools, to analyze competitors’ 
-                        BIW cross sections for SUVs through meticulous analysis of section modulus, moment of inertia, and material properties.</li>                        
-                </ul>
-              </div>
-              
-              <div class="card p-3 mb-3">
-                <div class="row">
-                  <div class="col-lg-8 text-center text-md-start">
-                      <h3 class="fw-bold">Formula SAE Electric at Berkeley</h3>
-                      <p class="mb-lg-2 mb-0"><strong>Aerodynamic Structures Engineer</strong></p>
-                      <p class="text-muted d-lg-none">Berkeley, CA | Aug 2023 – Current</p>
-                  </div>
-                  <div class="col-lg-4 d-none d-lg-block">
-                      <p class="text-muted text-end mb-0">Aug 2023 – Current</p>
-                      <p class="text-muted text-end">Berkeley, CA</p>
-                  </div>
-                </div>
-                <ul>
-                    <li>Achieve top 20 placement for Design Event, demonstrating excellent design approach, rationale and validation techniques.</li>
-                    <li>Achieve 2nd place in Cost Event by cost-saving proposal that affected performance by less than 10%.</li>
-                    <li>Engineer rear wing mounting rods, using SolidWorks, by considering the center of pressure and center of mass to minimize aerodynamic disruption.</li>
-                    <li>Validate design with rigorous simulation of cyclical loads, comprehensive structural integrity analysis, and drag-lift coefficients using Ansys FEA & CFD.</li>
-                    <li>Ascertain accurate manufacturing and improved accuracy using datum strategies, constrained degrees of freedom, and GD&T.</li>
-                    <li>Work cross-functionally across subsystems to improve manufacturing efficiency and optimized workflow.</li>
-                </ul>
-              </div>
-
-              <div class="card p-3 mb-3">
-                <div class="row">
-                    <div class="col-lg-8 text-center text-md-start">
-                        <h3 class="fw-bold">Theoretical & Applied Fluid Dynamics Lab</h3>
-                        <p class="mb-lg-2 mb-0"><strong>Undergraduate Design & Manufacturing Researcher</strong></p>
-                        <p class="text-muted d-lg-none">Berkeley, CA | August 2024 – Current</p>
-                    </div>
-                    <div class="col-lg-4 d-none d-lg-block">
-                        <p class="text-muted text-end mb-0">August 2024 – Current</p>
-                        <p class="text-muted text-end">Berkeley, CA</p>
-                    </div>
-                </div>
-                <ul>
-                    <li>Design rigid airfoil sails and structural elements on autonomous survey drones capable of precision maneuvering using rapid prototyping for energy-efficient marine navigation and surveying.</li>
-                    <li>Secure highly competitive NSF I-Corps training and funding to connect research to consumers and develop start-up.</li>
-                </ul>
-            </div>
-            
-            <div class="card p-3 mb-3">
-                <div class="row">
-                    <div class="col-lg-8 text-center text-md-start">
-                        <h3 class="fw-bold">UC Berkeley Dept. of Mechanical Engineering</h3>
-                        <p class="mb-lg-2 mb-0"><strong>Academic Tutor</strong></p>
-                        <p class="text-muted d-lg-none">Berkeley, CA | August 2024 – January 2025</p>
-                    </div>
-                    <div class="col-lg-4 d-none d-lg-block">
-                        <p class="text-muted text-end mb-0">August 2024 – January 2025</p>
-                        <p class="text-muted text-end">Berkeley, CA</p>
-                    </div>
-                </div>
-                <ul>
-                    <li>Prepared educational material for 120 students and aided professor in efficient instruction for the class Engin 29 – Manufacturing and Design Communication.</li>
-                    <li>Key principles taught: communicating manufacturing requirements using GD&T, designing for manufacturability, 3D visualization of designs, and employing efficient manufacturing techniques.</li>
-                </ul>
-            </div>
-            
-            <div class="card p-3 mb-3">
-                <div class="row">
-                    <div class="col-lg-8 text-center text-md-start">
-                        <h3 class="fw-bold">Engineering Student Services,<br>UC Berkeley College of Engineering</h3>
-                        <p class="mb-lg-2 mb-0"><strong>ESS Peer Advisor</strong></p>
-                        <p class="text-muted d-lg-none">Berkeley, CA | August 2024 – Current</p>
-                    </div>
-                    <div class="col-lg-4 d-none d-lg-block">
-                        <p class="text-muted text-end mb-0">August 2024 – Current</p>
-                        <p class="text-muted text-end">Berkeley, CA</p>
-                    </div>
-                </div>
-                <ul>
-                    <li>Assist newly admitted, transfer, and continuing students and support engineering advisors in guiding students on coursework, school policies, career paths, and opportunities.</li>
-                </ul>
-            </div>
-            
-            <div class="card p-3 mb-3">
-                <div class="row">
-                    <div class="col-lg-8 text-center text-md-start">
-                        <h3 class="fw-bold">Inter University Centre for Astronomy and Astrophysics (IUCAA)</h3>
-                        <p class="mb-lg-2 mb-0"><strong>Research Apprentice</strong></p>
-                        <p class="text-muted d-lg-none">Pune, India | April 2018 – April 2019</p>
-                    </div>
-                    <div class="col-lg-4 d-none d-lg-block">
-                        <p class="text-muted text-end mb-0">April 2018 – April 2019</p>
-                        <p class="text-muted text-end">Pune, India</p>
-                    </div>
-                </div>
-                <ul>
-                    <li>Prototyped Radio Telescope from a TV satellite dish and measured the angular diameter of the sun using interferometry.</li>
-                    <li>Developed Brownian Motion simulations in Python as education materials for outreach programs.</li>
-                </ul>
-            </div>
-            
-            <div class="card p-3 mb-3">
-                <div class="row">
-                    <div class="col-lg-8 text-center text-md-start">
-                        <h3 class="fw-bold">Infosys Catch Them Young Program</h3>
-                        <p class="mb-lg-2 mb-0"><strong>Summer Intern</strong></p>
-                        <p class="text-muted d-lg-none">Pune, India | April 2017 – April 2018</p>
-                    </div>
-                    <div class="col-lg-4 d-none d-lg-block">
-                        <p class="text-muted text-end mb-0">April 2017 – April 2018</p>
-                        <p class="text-muted text-end">Pune, India</p>
-                    </div>
-                </div>
-                <ul>
-                    <li>Won the Infosys Website Development Challenge by developing an e-commerce platform for electronic appliances and presenting a business plan.</li>
-                    <li>Completed Design Thinking, HTML, CSS, and JavaScript training.</li>
-                </ul>
-            </div>             
-          </section>      
-                   
-          <section id="projects" class="my-4">
-              <h1 class="text-center text-md-start">Projects</h1>
-
-              <div class="card"> 
-                <img>
-                <div class="card-body">
-                  <h5 class="card-title">Card title</h5>
-                  <h6 class="card-subtitle "> mjnsjnsjn </h6>
-                  <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                  <a href="#" class="btn btn-primary">Go somewhere</a> 
-                  <a href="#" class="card-link">Card link</a>             
-                </div>
-
-              </div>
-
-
-
-              <p>Details about your projects go here.</p>
+            <!-- ============ EXPERIENCE ============ -->
+            <section class="my-5" id="exp">
+              <h2 class="fcf"><span class="fcf-cell">⌖</span><span class="fcf-cell">⌀0.05</span><span class="fcf-cell">A</span><span class="fcf-title">Experience</span></h2>
+              <!-- Cards are generated from the files in data/experiences/. Edit those, not this. -->
+              <div id="exp-list" class="xp-list"></div>
+              <noscript><p>Please enable JavaScript to see my experience, or <a href="docs/SrishaR-MechE-Resume.pdf">download my resume</a>.</p></noscript>
             </section>
-            <section id="blog" class="my-4">
-              <h1 class="text-center text-md-start">Blog</h1>
+
+            <!-- ============ PROJECTS ============ -->
+            <section class="my-5" id="projects">
+              <h2 class="fcf"><span class="fcf-cell">∥</span><span class="fcf-cell">0.10</span><span class="fcf-cell">B</span><span class="fcf-title">Projects</span></h2>
+              <!-- Sheets are generated from the files in data/projects/. Edit those, not this. -->
+              <div id="pj-filters" class="pj-filters"></div>
+              <div id="pj-list" class="pj-list"></div>
+              <noscript><p>Please enable JavaScript to see my projects.</p></noscript>
+            </section>
+
+            <section class="my-5" id="blog">
+              <h2 class="fcf"><span class="fcf-cell">⌒</span><span class="fcf-cell">0.25</span><span class="fcf-cell">C</span><span class="fcf-title">Blog</span></h2>
               <p>Your blog posts go here.</p>
             </section>
 
-            <section id="contact" class="my-4">
-              <h1 class="text-center text-md-start">Contact</h1>
+            <section class="my-5" id="contact">
+              <h2 class="fcf"><span class="fcf-cell">◎</span><span class="fcf-cell">⌀0.01</span><span class="fcf-cell">A</span><span class="fcf-title">Contact</span></h2>
               <p>Your contact details go here.</p>
             </section>
           </main>
@@ -309,6 +213,11 @@
       </div>
 
 <!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Content: file lists, then the loader (which loads each file, then the
+     experience/project renderers and drafting.js animations, in order) -->
+<script src="data/experiences/_list.js"></script>
+<script src="data/projects/_list.js"></script>
+<script src="js/content.js"></script>
 </body>
 </html>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" width="400" height="240">
+  <!-- Animated line sketch for a project card. Replace this file with your own animation (see animations/README.md). -->
+  <title>Microwave oven, and its efficiency peaking at 40 seconds</title>
+  <style>
+    /* ---- Line types (drafting conventions) ---- */
+    .dv    { fill: none; stroke: #161616; stroke-linecap: round; stroke-linejoin: round; }
+    .d-obj { stroke-width: 2.2; }                                   /* object line   */
+    .d-hid { stroke-width: 1.1; stroke-dasharray: 5 3; stroke-linecap: butt; }        /* hidden line   */
+    .d-ctr { stroke-width: .7;  stroke-dasharray: 14 3 2 3; stroke-linecap: butt; }   /* center line   */
+    .d-dim { stroke-width: .8; }                                    /* dimension     */
+    .d-txt { font-family: 'Century Gothic', 'Segoe UI', sans-serif; font-size: 8px;
+             letter-spacing: .08em; fill: #161616; }                /* lettering     */
+    .arrowhead { fill: #161616; }
+
+    /* ---- Animation: object lines "ink" in, everything else fades in ----
+       Each element's start time is its inline style="--d:0.8s" (seconds). */
+    .d-obj { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0;   /* hidden until its turn */
+             animation: ink .65s cubic-bezier(.45, 0, .3, 1) forwards; animation-delay: var(--d, 0s); }
+    .d-hid, .d-ctr, .d-dim, .d-txt {
+             opacity: 0; animation: appear .45s ease-out forwards; animation-delay: var(--d, 0s); }
+    @keyframes ink    { from { opacity: 1; stroke-dashoffset: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
+    @keyframes appear { to { opacity: 1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; }
+    }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="arrowhead" d="M0,1.5 L10,5 L0,8.5 z"/>
+    </marker>
+  </defs>
+  <path class="dv d-obj" pathLength="1" style="--d:0.1s" d="M10,34 H84 V86 H10 Z"/>
+  <path class="dv d-obj" pathLength="1" style="--d:0.5s;stroke-width:1.4" d="M16,40 H64 V80 H16 Z"/>
+  <circle class="dv d-obj" pathLength="1" style="--d:0.8s;stroke-width:1.3" cx="74.0" cy="48.0" r="4"/>
+  <circle class="dv d-obj" pathLength="1" style="--d:0.9s;stroke-width:1.3" cx="74.0" cy="62.0" r="4"/>
+  <path class="dv d-obj" pathLength="1" style="--d:1s;stroke-width:1.4" d="M33,58 V74 H47 V58"/>
+  <path class="dv d-hid" style="--d:1.2s"  d="M34,63 H46"/>
+  <path class="dv d-ctr" style="--d:1.2s"  d="M22,77 H58"/>
+  <path class="dv d-obj" pathLength="1" style="--d:0.7s" d="M100,14 V100 H190"/>
+  <circle class="dv d-obj" pathLength="1" style="--d:1.3s;stroke-width:1.3" cx="109.0" cy="71.7" r="1.6"/>
+  <circle class="dv d-obj" pathLength="1" style="--d:1.36s;stroke-width:1.3" cx="116.0" cy="51.9" r="1.6"/>
+  <circle class="dv d-obj" pathLength="1" style="--d:1.42s;stroke-width:1.3" cx="123.0" cy="46.2" r="1.6"/>
+  <circle class="dv d-obj" pathLength="1" style="--d:1.48s;stroke-width:1.3" cx="130.0" cy="29.8" r="1.6"/>
+  <circle class="dv d-obj" pathLength="1" style="--d:1.54s;stroke-width:1.3" cx="137.0" cy="39.4" r="1.6"/>
+  <circle class="dv d-obj" pathLength="1" style="--d:1.6s;stroke-width:1.3" cx="144.0" cy="43.1" r="1.6"/>
+  <circle class="dv d-obj" pathLength="1" style="--d:1.66s;stroke-width:1.3" cx="151.0" cy="50.9" r="1.6"/>
+  <circle class="dv d-obj" pathLength="1" style="--d:1.72s;stroke-width:1.3" cx="158.0" cy="50.1" r="1.6"/>
+  <circle class="dv d-obj" pathLength="1" style="--d:1.78s;stroke-width:1.3" cx="165.0" cy="54.0" r="1.6"/>
+  <circle class="dv d-obj" pathLength="1" style="--d:1.84s;stroke-width:1.3" cx="172.0" cy="57.9" r="1.6"/>
+  <circle class="dv d-obj" pathLength="1" style="--d:1.9s;stroke-width:1.3" cx="179.0" cy="60.0" r="1.6"/>
+  <circle class="dv d-obj" pathLength="1" style="--d:1.96s;stroke-width:1.3" cx="186.0" cy="64.4" r="1.6"/>
+  <path class="dv d-obj" pathLength="1" style="--d:2.1s;stroke-width:1.5;animation-duration:1s" d="M109.0,72.6 L110.0,68.9 L110.9,65.4 L111.9,62.2 L112.9,59.2 L113.9,56.5 L114.8,54.0 L115.8,51.7 L116.8,49.6 L117.8,47.8 L118.7,46.1 L119.7,44.6 L120.7,43.2 L121.7,42.1 L122.6,41.0 L123.6,40.2 L124.6,39.4 L125.6,38.8 L126.5,38.3 L127.5,38.0 L128.5,37.7 L129.5,37.5 L130.4,37.4 L131.4,37.5 L132.4,37.5 L133.4,37.7 L134.3,37.9 L135.3,38.2 L136.3,38.6 L137.3,39.0 L138.2,39.4 L139.2,39.9 L140.2,40.4 L141.2,40.9 L142.1,41.5 L143.1,42.1 L144.1,42.7 L145.1,43.3 L146.0,43.9 L147.0,44.6 L148.0,45.2 L149.0,45.9 L149.9,46.5 L150.9,47.1 L151.9,47.8 L152.9,48.4 L153.8,49.0 L154.8,49.6 L155.8,50.2 L156.8,50.7 L157.7,51.3 L158.7,51.8 L159.7,52.4 L160.7,52.9 L161.6,53.3 L162.6,53.8 L163.6,54.3 L164.6,54.7 L165.5,55.1 L166.5,55.5 L167.5,55.9 L168.5,56.3 L169.4,56.7 L170.4,57.1 L171.4,57.4 L172.4,57.8 L173.3,58.1 L174.3,58.5 L175.3,58.8 L176.3,59.2 L177.2,59.6 L178.2,60.0 L179.2,60.4 L180.2,60.8 L181.1,61.3 L182.1,61.7 L183.1,62.3 L184.1,62.8 L185.0,63.4 L186.0,64.1"/>
+  <path class="dv d-ctr" style="--d:2.6s"  d="M130.0,33.8 V100"/>
+  <text class="d-txt" style="--d:2.7s" x="137.0" y="30.799999999999997" text-anchor="start">37% AT 40 S</text>
+  <text class="d-txt" style="--d:1.2s" x="190" y="111" text-anchor="end">120 S</text>
+</svg>

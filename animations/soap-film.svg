@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" width="400" height="240">
+  <!-- Animated line sketch for a project card. Replace this file with your own animation (see animations/README.md). -->
+  <title>Laser reflecting off a soap film to make interference fringes on a screen</title>
+  <style>
+    /* ---- Line types (drafting conventions) ---- */
+    .dv    { fill: none; stroke: #161616; stroke-linecap: round; stroke-linejoin: round; }
+    .d-obj { stroke-width: 2.2; }                                   /* object line   */
+    .d-hid { stroke-width: 1.1; stroke-dasharray: 5 3; stroke-linecap: butt; }        /* hidden line   */
+    .d-ctr { stroke-width: .7;  stroke-dasharray: 14 3 2 3; stroke-linecap: butt; }   /* center line   */
+    .d-dim { stroke-width: .8; }                                    /* dimension     */
+    .d-txt { font-family: 'Century Gothic', 'Segoe UI', sans-serif; font-size: 8px;
+             letter-spacing: .08em; fill: #161616; }                /* lettering     */
+    .arrowhead { fill: #161616; }
+
+    /* ---- Animation: object lines "ink" in, everything else fades in ----
+       Each element's start time is its inline style="--d:0.8s" (seconds). */
+    .d-obj { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0;   /* hidden until its turn */
+             animation: ink .65s cubic-bezier(.45, 0, .3, 1) forwards; animation-delay: var(--d, 0s); }
+    .d-hid, .d-ctr, .d-dim, .d-txt {
+             opacity: 0; animation: appear .45s ease-out forwards; animation-delay: var(--d, 0s); }
+    @keyframes ink    { from { opacity: 1; stroke-dashoffset: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
+    @keyframes appear { to { opacity: 1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; }
+    }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="arrowhead" d="M0,1.5 L10,5 L0,8.5 z"/>
+    </marker>
+  </defs>
+  <path class="dv d-obj" pathLength="1" style="--d:0.1s" d="M8,76 H38 V90 H8 Z"/>
+  <text class="d-txt" style="--d:0.4s" x="23" y="103" text-anchor="middle">LASER</text>
+  <path class="dv d-obj" pathLength="1" style="--d:0.5s;stroke-width:1.8;animation-duration:1s" d="M90,14 C88,50 86,74 82,98 H100 C97,74 94,50 92,14 Z"/>
+  <text class="d-txt" style="--d:0.9s" x="91" y="109" text-anchor="middle">SOAP FILM</text>
+  <path class="dv d-dim" style="--d:1.3s" marker-end="url(#arr)" d="M38,82 L87,62"/>
+  <path class="dv d-dim" style="--d:1.7s" marker-end="url(#arr)" d="M89,61 L134,30"/>
+  <path class="dv d-dim" style="--d:1.8s" marker-end="url(#arr)" d="M95,63 L134,38"/>
+  <path class="dv d-obj" pathLength="1" style="--d:1s" d="M138,12 H186 V92 H138 Z"/>
+  <path class="dv d-obj" pathLength="1" style="--d:2.0s;stroke-width:3.2" d="M144,20 Q162,25 180,20"/>
+  <path class="dv d-obj" pathLength="1" style="--d:2.12s;stroke-width:3.2" d="M144,30 Q162,35 180,30"/>
+  <path class="dv d-obj" pathLength="1" style="--d:2.24s;stroke-width:3.2" d="M144,41 Q162,46 180,41"/>
+  <path class="dv d-obj" pathLength="1" style="--d:2.36s;stroke-width:3.2" d="M144,53 Q162,58 180,53"/>
+  <path class="dv d-obj" pathLength="1" style="--d:2.48s;stroke-width:3.2" d="M144,66 Q162,71 180,66"/>
+  <path class="dv d-obj" pathLength="1" style="--d:2.6s;stroke-width:3.2" d="M144,80 Q162,85 180,80"/>
+  <path class="dv d-dim" style="--d:2.9s" marker-end="url(#arr)" d="M192,24 V80"/>
+</svg>

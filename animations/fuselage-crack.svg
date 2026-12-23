@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" width="400" height="240">
+  <!-- Animated line sketch for a project card. Replace this file with your own animation (see animations/README.md). -->
+  <title>Fuselage cross section and a lap joint cracking along its upper rivet row</title>
+  <style>
+    /* ---- Line types (drafting conventions) ---- */
+    .dv    { fill: none; stroke: #161616; stroke-linecap: round; stroke-linejoin: round; }
+    .d-obj { stroke-width: 2.2; }                                   /* object line   */
+    .d-hid { stroke-width: 1.1; stroke-dasharray: 5 3; stroke-linecap: butt; }        /* hidden line   */
+    .d-ctr { stroke-width: .7;  stroke-dasharray: 14 3 2 3; stroke-linecap: butt; }   /* center line   */
+    .d-dim { stroke-width: .8; }                                    /* dimension     */
+    .d-txt { font-family: 'Century Gothic', 'Segoe UI', sans-serif; font-size: 8px;
+             letter-spacing: .08em; fill: #161616; }                /* lettering     */
+    .arrowhead { fill: #161616; }
+
+    /* ---- Animation: object lines "ink" in, everything else fades in ----
+       Each element's start time is its inline style="--d:0.8s" (seconds). */
+    .d-obj { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0;   /* hidden until its turn */
+             animation: ink .65s cubic-bezier(.45, 0, .3, 1) forwards; animation-delay: var(--d, 0s); }
+    .d-hid, .d-ctr, .d-dim, .d-txt {
+             opacity: 0; animation: appear .45s ease-out forwards; animation-delay: var(--d, 0s); }
+    @keyframes ink    { from { opacity: 1; stroke-dashoffset: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
+    @keyframes appear { to { opacity: 1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; }
+    }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="arrowhead" d="M0,1.5 L10,5 L0,8.5 z"/>
+    </marker>
+  </defs>
+  <ellipse class="dv d-obj" pathLength="1" style="--d:0.1s;stroke-width:2.2" cx="48.0" cy="58.0" rx="34" ry="34"/>
+  <path class="dv d-ctr" style="--d:0.7s"  d="M8,58 H88 M48,18 V98"/>
+  <path class="dv d-dim" style="--d:1s" marker-end="url(#arr)" d="M48,58 L70,36"/>
+  <text class="d-txt" style="--d:1.1s" x="50" y="42" text-anchor="start">P</text>
+  <ellipse class="dv d-obj" pathLength="1" style="--d:1.2s;stroke-width:1.1" cx="23.0" cy="35.0" rx="6" ry="6"/>
+  <path class="dv d-dim" style="--d:1.4s"  d="M29,32 L100,24 M27,40 L100,96"/>
+  <path class="dv d-obj" pathLength="1" style="--d:1.5s" d="M102,20 H188 V68 H102 Z"/>
+  <path class="dv d-hid" style="--d:1.8s"  d="M102,52 V100 H188 V52"/>
+  <ellipse class="dv d-obj" pathLength="1" style="--d:1.9s;stroke-width:1.2" cx="112.0" cy="40.0" rx="2.4" ry="2.4"/>
+  <ellipse class="dv d-obj" pathLength="1" style="--d:1.93s;stroke-width:1.2" cx="125.0" cy="40.0" rx="2.4" ry="2.4"/>
+  <ellipse class="dv d-obj" pathLength="1" style="--d:1.96s;stroke-width:1.2" cx="138.0" cy="40.0" rx="2.4" ry="2.4"/>
+  <ellipse class="dv d-obj" pathLength="1" style="--d:1.99s;stroke-width:1.2" cx="151.0" cy="40.0" rx="2.4" ry="2.4"/>
+  <ellipse class="dv d-obj" pathLength="1" style="--d:2.02s;stroke-width:1.2" cx="164.0" cy="40.0" rx="2.4" ry="2.4"/>
+  <ellipse class="dv d-obj" pathLength="1" style="--d:2.05s;stroke-width:1.2" cx="177.0" cy="40.0" rx="2.4" ry="2.4"/>
+  <ellipse class="dv d-obj" pathLength="1" style="--d:2.08s;stroke-width:1.2" cx="112.0" cy="60.0" rx="2.4" ry="2.4"/>
+  <ellipse class="dv d-obj" pathLength="1" style="--d:2.11s;stroke-width:1.2" cx="125.0" cy="60.0" rx="2.4" ry="2.4"/>
+  <ellipse class="dv d-obj" pathLength="1" style="--d:2.14s;stroke-width:1.2" cx="138.0" cy="60.0" rx="2.4" ry="2.4"/>
+  <ellipse class="dv d-obj" pathLength="1" style="--d:2.17s;stroke-width:1.2" cx="151.0" cy="60.0" rx="2.4" ry="2.4"/>
+  <ellipse class="dv d-obj" pathLength="1" style="--d:2.2s;stroke-width:1.2" cx="164.0" cy="60.0" rx="2.4" ry="2.4"/>
+  <ellipse class="dv d-obj" pathLength="1" style="--d:2.23s;stroke-width:1.2" cx="177.0" cy="60.0" rx="2.4" ry="2.4"/>
+  <ellipse class="dv d-obj" pathLength="1" style="--d:2.26s;stroke-width:1.2" cx="112.0" cy="80.0" rx="2.4" ry="2.4"/>
+  <ellipse class="dv d-obj" pathLength="1" style="--d:2.29s;stroke-width:1.2" cx="125.0" cy="80.0" rx="2.4" ry="2.4"/>
+  <ellipse class="dv d-obj" pathLength="1" style="--d:2.32s;stroke-width:1.2" cx="138.0" cy="80.0" rx="2.4" ry="2.4"/>
+  <ellipse class="dv d-obj" pathLength="1" style="--d:2.35s;stroke-width:1.2" cx="151.0" cy="80.0" rx="2.4" ry="2.4"/>
+  <ellipse class="dv d-obj" pathLength="1" style="--d:2.38s;stroke-width:1.2" cx="164.0" cy="80.0" rx="2.4" ry="2.4"/>
+  <ellipse class="dv d-obj" pathLength="1" style="--d:2.41s;stroke-width:1.2" cx="177.0" cy="80.0" rx="2.4" ry="2.4"/>
+  <path class="dv d-obj" pathLength="1" style="--d:2.7s;stroke-width:1.6;animation-duration:1.2s" d="M104,41 L109,39 M115,40 L119,42 L122,40 M128,40 L132,38 L135,40 M141,40 L145,42 L148,40 M154,40 L158,38 L161,40 M167,40 L171,42 L174,40 M180,40 L186,42"/>
+  <text class="d-txt" style="--d:3s" x="145" y="33" text-anchor="middle">CRACKS</text>
+</svg>

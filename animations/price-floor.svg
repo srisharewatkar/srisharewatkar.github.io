@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" width="400" height="240">
+  <!-- Animated line sketch for a project card. Replace this file with your own animation (see animations/README.md). -->
+  <title>Supply and demand curves with a minimum wage above equilibrium</title>
+  <style>
+    /* ---- Line types (drafting conventions) ---- */
+    .dv    { fill: none; stroke: #161616; stroke-linecap: round; stroke-linejoin: round; }
+    .d-obj { stroke-width: 2.2; }                                   /* object line   */
+    .d-hid { stroke-width: 1.1; stroke-dasharray: 5 3; stroke-linecap: butt; }        /* hidden line   */
+    .d-ctr { stroke-width: .7;  stroke-dasharray: 14 3 2 3; stroke-linecap: butt; }   /* center line   */
+    .d-dim { stroke-width: .8; }                                    /* dimension     */
+    .d-txt { font-family: 'Century Gothic', 'Segoe UI', sans-serif; font-size: 8px;
+             letter-spacing: .08em; fill: #161616; }                /* lettering     */
+    .arrowhead { fill: #161616; }
+
+    /* ---- Animation: object lines "ink" in, everything else fades in ----
+       Each element's start time is its inline style="--d:0.8s" (seconds). */
+    .d-obj { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0;   /* hidden until its turn */
+             animation: ink .65s cubic-bezier(.45, 0, .3, 1) forwards; animation-delay: var(--d, 0s); }
+    .d-hid, .d-ctr, .d-dim, .d-txt {
+             opacity: 0; animation: appear .45s ease-out forwards; animation-delay: var(--d, 0s); }
+    @keyframes ink    { from { opacity: 1; stroke-dashoffset: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
+    @keyframes appear { to { opacity: 1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; }
+    }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="arrowhead" d="M0,1.5 L10,5 L0,8.5 z"/>
+    </marker>
+  </defs>
+  <path class="dv d-obj" pathLength="1" style="--d:0.1s" d="M30,12 V100 H186"/>
+  <path class="dv d-obj" pathLength="1" style="--d:0.6s" d="M44,88 L160,22"/>
+  <path class="dv d-obj" pathLength="1" style="--d:0.8s" d="M44,22 L160,88"/>
+  <path class="dv d-ctr" style="--d:1.3s"  d="M30,55 H102 M102,55 V70"/>
+  <path class="dv d-hid" style="--d:1.6s"  d="M30,36 H176"/>
+  <text class="d-txt" style="--d:1s" x="164" y="22" text-anchor="start">S</text>
+  <text class="d-txt" style="--d:1s" x="164" y="92" text-anchor="start">D</text>
+  <text class="d-txt" style="--d:1.8s" x="102" y="31" text-anchor="middle">MIN. WAGE</text>
+  <path class="dv d-dim" style="--d:2.1s"  d="M68.6,36 V78 M135.4,36 V78"/>
+  <path class="dv d-dim" style="--d:2.1s" marker-start="url(#arr)" marker-end="url(#arr)" d="M69.6,74 H134.4"/>
+  <text class="d-txt" style="--d:2.4s" x="102" y="85" text-anchor="middle">SURPLUS LABOR</text>
+</svg>

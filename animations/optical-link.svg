@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" width="400" height="240">
+  <!-- Animated line sketch for a project card. Replace this file with your own animation (see animations/README.md). -->
+  <title>Laser link through fog guided by a filament, with an eavesdropper</title>
+  <style>
+    /* ---- Line types (drafting conventions) ---- */
+    .dv    { fill: none; stroke: #161616; stroke-linecap: round; stroke-linejoin: round; }
+    .d-obj { stroke-width: 2.2; }                                   /* object line   */
+    .d-hid { stroke-width: 1.1; stroke-dasharray: 5 3; stroke-linecap: butt; }        /* hidden line   */
+    .d-ctr { stroke-width: .7;  stroke-dasharray: 14 3 2 3; stroke-linecap: butt; }   /* center line   */
+    .d-dim { stroke-width: .8; }                                    /* dimension     */
+    .d-txt { font-family: 'Century Gothic', 'Segoe UI', sans-serif; font-size: 8px;
+             letter-spacing: .08em; fill: #161616; }                /* lettering     */
+    .arrowhead { fill: #161616; }
+
+    /* ---- Animation: object lines "ink" in, everything else fades in ----
+       Each element's start time is its inline style="--d:0.8s" (seconds). */
+    .d-obj { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0;   /* hidden until its turn */
+             animation: ink .65s cubic-bezier(.45, 0, .3, 1) forwards; animation-delay: var(--d, 0s); }
+    .d-hid, .d-ctr, .d-dim, .d-txt {
+             opacity: 0; animation: appear .45s ease-out forwards; animation-delay: var(--d, 0s); }
+    @keyframes ink    { from { opacity: 1; stroke-dashoffset: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
+    @keyframes appear { to { opacity: 1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; }
+    }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="arrowhead" d="M0,1.5 L10,5 L0,8.5 z"/>
+    </marker>
+  </defs>
+  <path class="dv d-obj" pathLength="1" style="--d:0.1s" d="M12,46 H38 V70 H12 Z"/>
+  <text class="d-txt" style="--d:0.4s" x="25" y="85" text-anchor="middle">ALICE</text>
+  <path class="dv d-obj" pathLength="1" style="--d:0.3s" d="M162,46 H188 V70 H162 Z"/>
+  <text class="d-txt" style="--d:0.5s" x="175" y="85" text-anchor="middle">BOB</text>
+  <path class="dv d-hid" style="--d:0.9s"  d="M66,24 H134 V92 H66 Z"/>
+  <text class="d-txt" style="--d:1.1s" x="100" y="20" text-anchor="middle">FOG</text>
+  <path class="dv d-obj" pathLength="1" style="--d:1.2s;animation-duration:1.1s" d="M38,58 H162"/>
+  <path class="dv d-obj" pathLength="1" style="--d:1.6s;stroke-width:1;animation-duration:1.1s" d="M38,50 H162 M38,66 H162"/>
+  <ellipse class="dv d-obj" pathLength="1" style="--d:1.9s;stroke-width:1.3" cx="52.0" cy="58.0" rx="5" ry="13"/>
+  <ellipse class="dv d-obj" pathLength="1" style="--d:2s;stroke-width:1.3" cx="52.0" cy="58.0" rx="2" ry="5"/>
+  <ellipse class="dv d-obj" pathLength="1" style="--d:2.2s;stroke-width:1.3" cx="148.0" cy="58.0" rx="5" ry="13"/>
+  <ellipse class="dv d-obj" pathLength="1" style="--d:2.3s;stroke-width:1.3" cx="148.0" cy="58.0" rx="2" ry="5"/>
+  <circle class="dv d-dim" style="--d:1.00s" cx="76" cy="34" r="1.5"/>
+  <circle class="dv d-dim" style="--d:1.03s" cx="90" cy="30" r="1.5"/>
+  <circle class="dv d-dim" style="--d:1.06s" cx="106" cy="37" r="1.5"/>
+  <circle class="dv d-dim" style="--d:1.09s" cx="122" cy="32" r="1.5"/>
+  <circle class="dv d-dim" style="--d:1.12s" cx="80" cy="82" r="1.5"/>
+  <circle class="dv d-dim" style="--d:1.15s" cx="96" cy="77" r="1.5"/>
+  <circle class="dv d-dim" style="--d:1.18s" cx="112" cy="84" r="1.5"/>
+  <circle class="dv d-dim" style="--d:1.21s" cx="127" cy="78" r="1.5"/>
+  <circle class="dv d-dim" style="--d:1.24s" cx="72" cy="44" r="1.5"/>
+  <circle class="dv d-dim" style="--d:1.27s" cx="128" cy="43" r="1.5"/>
+  <path class="dv d-dim" style="--d:2.5s" marker-end="url(#arr)" d="M112,70 L122,98"/>
+  <text class="d-txt" style="--d:2.6s" x="128" y="105" text-anchor="start">EVE</text>
+</svg>

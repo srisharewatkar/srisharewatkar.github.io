@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project | Srisha Rewatkar</title>
+  <meta name="author" content="Srisha Rewatkar">
+  <meta name="description" content="Online Portfolio for Srisha Rewatkar, Mechanical and Aerospace Engineer">
+  <!-- Apply saved / system theme before paint (avoids a flash) -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      var r = document.documentElement;
+      r.setAttribute("data-theme", t);
+      r.setAttribute("data-bs-theme", t);
+      r.classList.add("js");
+    })();
+  </script>
+  <!-- Fonts: Arvo (headings), Century Gothic / Questrial (body), osifont (drawing labels, loaded in style.css) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400&family=Questrial&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Shared SVG defs (dimension arrowhead) used by every drawing on the page -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path class="arrowhead" d="M0,1.5 L10,5 L0,8.5 z"/>
+      </marker>
+    </defs>
+  </svg>
+
+  <header class="wp-bar">
+    <a class="wp-home" href="index.html">Srisha Rewatkar</a>
+    <a class="wp-back" href="index.html#projects">← All projects</a>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Invert colors">
+      <i class="bi bi-circle-half"></i> Invert
+    </button>
+  </header>
+
+  <!-- Built by js/project-page.js from data/projects/ and data/writeups/ -->
+  <main id="project-page" class="wp">
+    <noscript><p>Please enable JavaScript to read this project.</p></noscript>
+  </main>
+
+<script src="data/projects/_list.js"></script>
+<script src="js/content.js"></script>
+</body>
+</html>

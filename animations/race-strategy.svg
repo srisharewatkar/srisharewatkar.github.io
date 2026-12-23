@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" width="400" height="240">
+  <!-- Animated line sketch for a project card. Replace this file with your own animation (see animations/README.md). -->
+  <title>Actual and modeled lap times for a Formula 1 race</title>
+  <style>
+    /* ---- Line types (drafting conventions) ---- */
+    .dv    { fill: none; stroke: #161616; stroke-linecap: round; stroke-linejoin: round; }
+    .d-obj { stroke-width: 2.2; }                                   /* object line   */
+    .d-hid { stroke-width: 1.1; stroke-dasharray: 5 3; stroke-linecap: butt; }        /* hidden line   */
+    .d-ctr { stroke-width: .7;  stroke-dasharray: 14 3 2 3; stroke-linecap: butt; }   /* center line   */
+    .d-dim { stroke-width: .8; }                                    /* dimension     */
+    .d-txt { font-family: 'Century Gothic', 'Segoe UI', sans-serif; font-size: 8px;
+             letter-spacing: .08em; fill: #161616; }                /* lettering     */
+    .arrowhead { fill: #161616; }
+
+    /* ---- Animation: object lines "ink" in, everything else fades in ----
+       Each element's start time is its inline style="--d:0.8s" (seconds). */
+    .d-obj { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0;   /* hidden until its turn */
+             animation: ink .65s cubic-bezier(.45, 0, .3, 1) forwards; animation-delay: var(--d, 0s); }
+    .d-hid, .d-ctr, .d-dim, .d-txt {
+             opacity: 0; animation: appear .45s ease-out forwards; animation-delay: var(--d, 0s); }
+    @keyframes ink    { from { opacity: 1; stroke-dashoffset: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
+    @keyframes appear { to { opacity: 1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; opacity: 1 !important; stroke-dashoffset: 0 !important; }
+    }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="arrowhead" d="M0,1.5 L10,5 L0,8.5 z"/>
+    </marker>
+  </defs>
+  <path class="dv d-obj" pathLength="1" style="--d:0.1s" d="M24,12 L24,100 L188,100"/>
+  <path class="dv d-obj" pathLength="1" style="--d:0.5s;stroke-width:1.6;animation-duration:1.8s" d="M26.8,78.5 L29.6,84.0 L32.4,84.6 L35.2,85.1 L38.0,85.5 L40.8,84.2 L43.6,84.3 L46.3,85.6 L49.1,85.6 L51.9,85.9 L54.7,85.9 L57.5,86.6 L60.3,86.3 L63.1,86.9 L65.9,86.7 L68.7,86.9 L71.5,87.4 L74.3,87.3 L77.1,63.8 L79.9,80.3 L82.7,87.1 L85.4,85.9 L88.2,86.8 L91.0,86.5 L93.8,86.1 L96.6,46.5 L99.4,33.6 L102.2,39.2 L105.0,25.4 L107.8,20.5 L110.6,18.9 L113.4,87.2 L116.2,87.1 L119.0,87.6 L121.8,88.4 L124.6,88.0 L127.3,87.8 L130.1,88.2 L132.9,88.6 L135.7,88.6 L138.5,88.6 L141.3,88.2 L144.1,88.6 L146.9,88.4 L149.7,88.6 L152.5,89.1 L155.3,85.6 L158.1,89.1 L160.9,88.9 L163.7,89.2 L166.4,88.9 L169.2,89.1 L172.0,87.4 L174.8,87.1 L177.6,87.3 L180.4,87.4 L183.2,87.0 L186.0,87.1"/>
+  <path class="dv d-hid" style="--d:2.2s"  d="M26.8,93.5 L29.6,92.9 L32.4,92.3 L35.2,91.7 L38.0,91.0 L40.8,90.4 L43.6,89.8 L46.3,89.2 L49.1,88.6 L51.9,87.9 L54.7,87.3 L57.5,86.7 L60.3,86.1 L63.1,85.4 L65.9,84.8 L68.7,84.2 L71.5,83.6 L74.3,82.9 L77.1,82.3 L79.9,51.9 L82.7,93.8 L85.4,93.5 L88.2,93.2 L91.0,92.9 L93.8,92.6 L96.6,92.3 L99.4,92.0 L102.2,91.7 L105.0,91.4 L107.8,91.1 L110.6,90.8 L113.4,90.5 L116.2,90.2 L119.0,89.9 L121.8,89.7 L124.6,89.4 L127.3,89.1 L130.1,88.8 L132.9,88.5 L135.7,88.2 L138.5,87.9 L141.3,87.6 L144.1,87.3 L146.9,87.0 L149.7,86.7 L152.5,86.4 L155.3,86.1 L158.1,85.8 L160.9,85.5 L163.7,85.2 L166.4,84.9 L169.2,84.6 L172.0,84.3 L174.8,84.1 L177.6,83.8 L180.4,83.5 L183.2,83.2 L186.0,82.9"/>
+  <text class="d-txt" style="--d:0.4s" x="30" y="14" text-anchor="start">LAP TIME</text>
+  <text class="d-txt" style="--d:0.4s" x="188" y="111" text-anchor="end">LAP 58</text>
+  <text class="d-txt" style="--d:2.5s" x="70.1" y="44.83333333333333" text-anchor="middle">PIT STOP</text>
+  <text class="d-txt" style="--d:2.5s" x="117.37931034482759" y="30" text-anchor="start">SAFETY CAR</text>
+  <path class="dv d-hid" style="--d:2.7s"  d="M126,48 H142"/>
+  <text class="d-txt" style="--d:2.7s" x="146" y="51" text-anchor="start">MODEL</text>
+  <path class="dv d-obj" pathLength="1" style="--d:2.7s;stroke-width:1.6" d="M126,60 H142"/>
+  <text class="d-txt" style="--d:2.7s" x="146" y="63" text-anchor="start">ACTUAL</text>
+</svg>
