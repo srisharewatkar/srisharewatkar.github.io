@@ -1,4 +1,5 @@
 addExperience({
+  show: true, // false = leave this off the site
   org: "UC Berkeley Dept. of Mechanical Engineering",
   role: "Academic Tutor",
   location: "Berkeley, CA",

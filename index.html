@@ -6,6 +6,9 @@
   <title>Srisha Rewatkar</title>
   <meta name="author" content="Srisha Rewatkar">
   <meta name="description" content="Portfolio of Srisha Rewatkar">
+  <!-- Tab icon (gear); the PNG is for phones and older browsers -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <!-- Apply saved / system theme before paint (avoids a flash) -->
   <script>
     (function () {
@@ -129,11 +132,20 @@
                         <i class="fas fa-download"></i> Resume
                       </a>
                       <a href="#projects" class="btn-ink btn-ink--ghost">
-                        <i class="bi bi-arrow-down"></i> Projects
+                        <i class="bi"></i> Projects
                       </a>
                     </div>
                     <!-- <p class="hero-note">Note 1: click the name to redraw it.</p> -->
                   </div>
+
+                  <!-- Jump to a section -->
+                  <nav class="sheet-nav" aria-label="Page sections">
+                    <a href="#about">About</a>
+                    <a href="#exp">Experience</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#blog">Blog</a>
+                    <a href="#contact">Contact</a>
+                  </nav>
 
                   <!-- Title block -->
                   <!-- <dl class="title-block">
@@ -161,24 +173,32 @@
             <!-- ============ ABOUT ============ -->
             <section class="my-5" id="about">
               <h2 class="fcf"><span class="fcf-cell">⟂</span><span class="fcf-cell">0.02</span><span class="fcf-cell">A</span><span class="fcf-title">About</span></h2>
-              <div class="about-grid">
-                <div>
-                  <p>Hi! I'm a Mechanical Engineering M.S. student at the University of California, Berkeley
-                      where I also earned a B.S. in Mechanical Engineering and a B.A. in Data Science.</p>
-                  <p>I'm interested in the Aerospace, Automotive, and Mechatronics sectors, and I think all my interests
-                      have one thing in common: How do we understand the world around us?</p>
-                  <p>That question has taken me from building a radio telescope out of a TV dish, to leading the
-                      aerodynamics team on Berkeley's Formula SAE Electric car, to writing ground software for NASA's COSI
-                      satellite. Most recently, I've worked on hybrid powertrain testing at Mercedes-Benz R&amp;D and
-                      manufacturing engineering at Divergent Technologies.</p>
-                  <p>My work spans design, simulation, manufacturing, and data. Feel free to check out some of my projects!</p>
-                </div>
-                <figure class="detail">
-                  <div class="detail-ring">
-                    <img id="headshot" src="images/SrishaR.jpg" alt="Srisha Rewatkar">
+              <div class="sheet">
+                <div class="zones zones-top" aria-hidden="true"><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+                <div class="zones zones-bottom" aria-hidden="true"><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+                <div class="zones zones-left" aria-hidden="true"><span>D</span><span>C</span><span>B</span><span>A</span></div>
+                <div class="zones zones-right" aria-hidden="true"><span>D</span><span>C</span><span>B</span><span>A</span></div>
+                <div class="sheet-inner sheet-inner--flow">
+                  <div class="about-grid">
+                    <div>
+                      <p>Hi! I'm a Mechanical Engineering M.S. student at the University of California, Berkeley
+                          where I also earned a B.S. in Mechanical Engineering and a B.A. in Data Science.</p>
+                      <p>I'm interested in the Aerospace, Automotive, and Mechatronics sectors, and I think all my interests
+                          have one thing in common: How do we understand the world around us?</p>
+                      <p>That question has taken me from building a radio telescope out of a TV dish, to leading the
+                          aerodynamics team on Berkeley's Formula SAE Electric car, to writing ground software for NASA's COSI
+                          satellite. Most recently, I've worked on hybrid powertrain testing at Mercedes-Benz R&amp;D and
+                          manufacturing engineering at Divergent Technologies.</p>
+                      <p>My work spans design, simulation, manufacturing, and data. Feel free to check out some of my projects!</p>
+                    </div>
+                    <figure class="detail">
+                      <div class="detail-ring">
+                        <img id="headshot" src="images/SrishaR.jpg" alt="Srisha Rewatkar">
+                      </div>
+                      <figcaption>Detail A<br><span>About</span></figcaption>
+                    </figure>
                   </div>
-                  <figcaption>Detail A<br><span>About</span></figcaption>
-                </figure>
+                </div>
               </div>
             </section>
 
@@ -186,7 +206,16 @@
             <section class="my-5" id="exp">
               <h2 class="fcf"><span class="fcf-cell">⌖</span><span class="fcf-cell">⌀0.05</span><span class="fcf-cell">A</span><span class="fcf-title">Experience</span></h2>
               <!-- Cards are generated from the files in data/experiences/. Edit those, not this. -->
-              <div id="exp-list" class="xp-list"></div>
+              <!-- Shown a few at a time; the page size is PER_PAGE in js/experience.js -->
+              <div class="sheet">
+                <div class="zones zones-top" aria-hidden="true"><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+                <div class="zones zones-bottom" aria-hidden="true"><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+                <div class="zones zones-left" aria-hidden="true"><span>D</span><span>C</span><span>B</span><span>A</span></div>
+                <div class="zones zones-right" aria-hidden="true"><span>D</span><span>C</span><span>B</span><span>A</span></div>
+                <div class="sheet-inner sheet-inner--flow">
+                  <div id="exp-list" class="xp-list"></div>
+                </div>
+              </div>
               <noscript><p>Please enable JavaScript to see my experience, or <a href="docs/SrishaR-MechE-Resume.pdf">download my resume</a>.</p></noscript>
             </section>
 

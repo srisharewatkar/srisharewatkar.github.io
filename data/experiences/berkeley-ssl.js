@@ -1,4 +1,5 @@
 addExperience({
+  show: true, // false = leave this off the site
   org: "UC Berkeley Space Sciences Laboratory (SSL)",
   role: "Software Development and Data Analysis Engineer",
   location: "Berkeley, CA",

@@ -1,4 +1,5 @@
 addExperience({
+  show: true, // false = leave this off the site
   org: "Formula SAE Electric at Berkeley",
   role: "Subsystem Lead – Aerodynamics (2025–26) · Aerodynamic Structures Engineer (2023–25)",
   location: "Berkeley, CA",

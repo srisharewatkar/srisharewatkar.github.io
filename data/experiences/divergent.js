@@ -1,4 +1,5 @@
 addExperience({
+  show: true, // false = leave this off the site
   org: "Divergent Technologies",
   role: "Manufacturing Engineering Intern",
   location: "Torrance, CA",

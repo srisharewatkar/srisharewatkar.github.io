@@ -1,4 +1,5 @@
 addExperience({
+  show: true, // false = leave this off the site
   org: "Mercedes-Benz Research & Development North America",
   role: "Powertrain Testing & Validation Intern",
   location: "Long Beach, CA",

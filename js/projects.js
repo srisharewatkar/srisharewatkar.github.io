@@ -71,6 +71,7 @@
 
     body.appendChild(el("p", "pj-summary", p.summary));
 
+    const details = []; // folded away behind the Details button
     if (Array.isArray(p.specs) && p.specs.length) {
       const table = el("table", "pj-spec");
       const tb = el("tbody");
@@ -81,13 +82,18 @@
         tb.appendChild(tr);
       });
       table.appendChild(tb);
-      body.appendChild(table);
+      details.push(table);
     }
 
     if (Array.isArray(p.tools) && p.tools.length) {
       const tools = el("div", "tags");
       p.tools.forEach(function (t) { tools.appendChild(el("span", "tag", t)); });
-      body.appendChild(tools);
+      details.push(tools);
+    }
+    let btn = null;
+    if (details.length) {
+      btn = SITE.detailsButton(p.title);
+      body.appendChild(SITE.fold(btn, details, false).panel);
     }
 
     if (p.link && p.link.url) {
@@ -98,7 +104,10 @@
 
     const more = el("span", "pj-more", "View project →");
     more.setAttribute("aria-hidden", "true");
-    body.appendChild(more);
+    const foot = el("div", "pj-foot");
+    foot.appendChild(more);
+    if (btn) foot.appendChild(btn);
+    body.appendChild(foot);
 
     card.appendChild(body);
     list.appendChild(card);
@@ -112,14 +121,16 @@
   items.forEach(function (p) { (p.tags || []).forEach(function (t) { counts[t] = (counts[t] || 0) + 1; }); });
   const allTags = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b); });
 
-  bar.appendChild(el("span", "pj-filter-label", "Filter by tag"));
+  const label = el("button", "pj-filter-label fold-btn", "Filter by tag");
+  bar.appendChild(label);
   const chips = el("div", "pj-chips");
   chips.setAttribute("role", "group");
   chips.setAttribute("aria-label", "Filter projects by tag");
-  bar.appendChild(chips);
   const status = el("p", "pj-status");
   status.setAttribute("aria-live", "polite");
   bar.appendChild(status);
+  const filterFold = SITE.fold(label, [chips], false);
+  bar.appendChild(filterFold.panel);
 
   const buttons = {};
   [null].concat(allTags).forEach(function (t) {
@@ -146,6 +157,7 @@
       if (match) shown++;
     });
     status.textContent = "Showing " + shown + " of " + cards.length + (tag ? " tagged " + tag : "") + " · newest first";
+    if (fromCard && tag) filterFold.set(true); // show which tag is on, and how to clear it
     if (fromCard) bar.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   }
   applyFilter(null, false);

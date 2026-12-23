@@ -34,7 +34,9 @@ write-up in `data/writeups/<name>.js` (same file name).
 - **Order is automatic:** newest first by `start` date. The order in `_list.js`
   doesn't matter.
 - **Dates:** `"May 2025"`, `"Sept 2024"`, `"2018"`, or `"Present"`.
-- **Hide something** without deleting it: put `//` in front of its line in `_list.js`.
+- **Include or exclude something** without deleting it: set `show: true` or
+  `show: false` at the top of its file. Projects without a `show` line are shown.
+  This only takes it off the page; the file is still public in the repository.
 - **Why the `_list.js` file?** GitHub Pages is a static host, so the browser
   can't look inside a folder by itself. The list tells it which files to load.
 - **If something breaks**, the page shows a box naming the file and the
@@ -43,7 +45,7 @@ write-up in `data/writeups/<name>.js` (same file name).
 
 ### Colors and fonts
 All theme colors and fonts are at the top of `css/style.css` under `:root`:
-light (paper) and dark (inverted ink). Visitors switch with the **Invert**
+light (paper cards on a black page) and dark (all black), with cyan and mauve accents. Visitors switch with the **Invert**
 button; the site starts in their system's light/dark setting.
 
 ## File map
@@ -56,6 +58,7 @@ button; the site starts in their system's light/dark setting.
 | `project.html`, `js/project-page.js` | The project page and the script that builds it |
 | `images/projects/`, `docs/reports/` | Write-up figures and report PDFs |
 | `js/content.js` | Loads and checks the data files, sorts by date |
+| `js/collapse.js` | Folding sections, card details and tag filter |
 | `js/experience.js` | Builds the experience cards |
 | `js/projects.js` | Builds the project sheets and tag filter |
 | `animations/` | Animated project drawings (kept, but not currently shown on the site) |

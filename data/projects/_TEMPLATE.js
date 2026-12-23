@@ -2,6 +2,7 @@
    new file name to _list.js.
 
    FIELDS
+     show      Optional: add  show: false,  to leave it off the site
      title     Project name
      context   Team / lab / company it was for
      start     e.g. "Jan 2025"   (month + year, or just a year)

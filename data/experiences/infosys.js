@@ -1,4 +1,5 @@
 addExperience({
+  show: true, // false = leave this off the site
   org: "Infosys Catch Them Young Program",
   role: "Summer Intern",
   location: "Pune, India",

@@ -1,4 +1,5 @@
 addExperience({
+  show: true, // false = leave this off the site
   org: "Mahindra Automotive North America",
   role: "Body, Closures, and GSM Intern",
   location: "Auburn Hills, MI",

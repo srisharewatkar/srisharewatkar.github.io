@@ -53,12 +53,17 @@
     return true;
   }
 
+  // show: false in a data file leaves it off the site
+  function hidden(item) { return /^(false|no)$/i.test(String(item.show)); }
+
   /* ---------- Called by each data file ---------- */
   window.addExperience = function (xp) {
+    if (hidden(xp)) return;
     const f = fileName();
     if (check("experiences", xp, ["org", "role", "location", "start", "end", "bullets"], f)) SITE.experiences.push(xp);
   };
   window.addProject = function (p) {
+    if (hidden(p)) return;
     const f = fileName();
     if (check("projects", p, ["title", "context", "start", "end", "summary"], f)) {
       p.slug = f.split("/").pop().replace(/\.js$/, ""); // file name = page address
@@ -103,7 +108,7 @@
     load("data/writeups/" + SITE.current + ".js");
   }
   (onProjectPage ? ["js/project-page.js", "js/drafting.js"]
-                 : ["js/experience.js", "js/projects.js", "js/drafting.js"]).forEach(function (f) { load(f); });
+                 : ["js/collapse.js", "js/experience.js", "js/projects.js", "js/drafting.js"]).forEach(function (f) { load(f); });
 
   /* Shared helper for the renderers: show any problems in an error box */
   SITE.showErrors = function (kind, container) {

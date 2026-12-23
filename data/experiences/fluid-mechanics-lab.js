@@ -1,4 +1,5 @@
 addExperience({
+  show: true, // false = leave this off the site
   org: "Reza Alam Theoretical & Applied Fluid Mechanics Lab",
   role: "Design & Manufacturing Undergraduate Researcher",
   location: "Berkeley, CA",

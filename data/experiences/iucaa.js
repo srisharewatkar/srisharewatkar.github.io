@@ -1,4 +1,5 @@
 addExperience({
+  show: true, // false = leave this off the site
   org: "Inter University Centre for Astronomy and Astrophysics (IUCAA)",
   role: "Research Apprentice",
   location: "Pune, India",

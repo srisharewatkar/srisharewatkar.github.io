@@ -46,6 +46,17 @@
     return wrap;
   }
 
+  // Letter the side borders about every 250px, however long the page gets
+  const sides = document.querySelectorAll(".wp-sheet .zones-left, .wp-sheet .zones-right");
+  if (window.ResizeObserver) new ResizeObserver(function () {
+    const rows = Math.min(26, Math.max(4, Math.round(root.offsetHeight / 250)));
+    sides.forEach(function (side) {
+      if (side.children.length === rows) return;
+      side.textContent = "";
+      for (let i = rows; i > 0; i--) side.appendChild(el("span", null, String.fromCharCode(64 + i))); // A at the bottom
+    });
+  }).observe(root);
+
   const order = SITE.projects.slice().sort(SITE.byDateDesc); // newest first, as on the home page
   const at = order.findIndex(function (p) { return p.slug === SITE.current; });
   if (at < 0) {

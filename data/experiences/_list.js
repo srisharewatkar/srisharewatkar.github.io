@@ -9,7 +9,8 @@
    2. Add its file name to the list below.
 
    Order here doesn't matter: the site sorts by date (newest first).
-   To hide an experience without deleting it, put // in front of its line.
+   To hide an experience without deleting it, open its file and change
+   show: true  to  show: false.
    ===================================================================== */
 window.EXPERIENCE_FILES = [
   "divergent.js",

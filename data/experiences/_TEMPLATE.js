@@ -2,6 +2,7 @@
    new file name to _list.js.
 
    FIELDS
+     show      true, or false to leave it off the site
      org       Company / lab / team
      role      Your title
      location  "City, ST" or "City, Country"
@@ -14,6 +15,7 @@
    as \", and keep the commas at the end of each line. No HTML needed. */
 
 addExperience({
+  show: true, // false = leave this off the site
   org: "Company Name",
   role: "Your Title",
   location: "City, ST",

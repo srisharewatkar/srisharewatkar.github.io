@@ -1,4 +1,5 @@
 addExperience({
+  show: true, // false = leave this off the site
   org: "Engineering Student Services, UC Berkeley College of Engineering",
   role: "ESS Peer Advisor",
   location: "Berkeley, CA",
