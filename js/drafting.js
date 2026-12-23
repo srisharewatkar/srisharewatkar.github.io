@@ -115,34 +115,12 @@
     }
   }
 
-  /* ---------- Scroll reveals: cards fade in, sketches ink themselves ---------- */
+  /* ---------- Scroll reveals: cards fade in ---------- */
   // A plain scroll check (instead of IntersectionObserver) so content can
   // never get stuck invisible: anything at or above the viewport is shown.
   let pending = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
-  // Animation files (img/video with data-src) only get their source when
-  // the card is revealed, so the animation plays while it's on screen.
-  // A unique ?play= value makes the browser restart an SVG's animation
-  // instead of reusing one that already finished.
-  let plays = 0;
-  function playMedia(m) {
-    const src = m.getAttribute("data-src");
-    if (!src) return;
-    const url = src + (src.indexOf("?") < 0 ? "?" : "&") + "play=" + (++plays);
-    if (m.tagName === "VIDEO") {
-      if (!m.src) m.src = src;
-      m.currentTime = 0;
-      const p = m.play(); if (p && p.catch) p.catch(function () {});
-    } else {
-      m.src = url;
-    }
-  }
-  window.SITE = window.SITE || {};
-  window.SITE.replayMedia = function (card) {
-    if (!reduceMotion) card.querySelectorAll("[data-src]").forEach(playMedia);
-  };
   function show(node) {
     node.classList.add("is-in");
-    node.querySelectorAll("[data-src]").forEach(playMedia);
   }
   if (reduceMotion) {
     pending.forEach(show);

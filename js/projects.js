@@ -18,36 +18,14 @@
     return node;
   }
 
-  /* Figure for each card, in priority order:
-       animation  an animated SVG / GIF / WebP / MP4 / WebM file (animations/...)
-       image      a photo or render (shown in black & white)
-       otherwise  animations/_placeholder.svg
-     Animation files get their source only when the card scrolls into view
-     (see drafting.js), so they start playing when someone can see them. */
-  const PLACEHOLDER = "animations/_placeholder.svg";
-  function figure(p, n) {
+  /* Cards only get a figure if the project has a photo (image: "..."). */
+  function photo(p, n) {
     const fig = el("figure", "pj-fig");
-    const anim = p.animation || (p.image ? null : PLACEHOLDER);
-    if (anim) {
-      let media;
-      if (/.(mp4|webm)$/i.test(anim)) {
-        media = el("video", "pj-anim");
-        media.muted = true; media.loop = true; media.playsInline = true;
-        media.setAttribute("muted", ""); media.setAttribute("playsinline", "");
-      } else {
-        media = el("img", "pj-anim");
-        media.alt = "";
-      }
-      media.setAttribute("data-src", anim);
-      media.setAttribute("aria-hidden", "true");
-      fig.appendChild(media);
-    } else {
-      const img = el("img", "pj-photo");
-      img.src = p.image;
-      img.alt = p.title;
-      img.loading = "lazy";
-      fig.appendChild(img);
-    }
+    const img = el("img", "pj-photo");
+    img.src = p.image;
+    img.alt = p.title;
+    img.loading = "lazy";
+    fig.appendChild(img);
     fig.appendChild(el("figcaption", "pj-figno", "FIG. " + n));
     return fig;
   }
@@ -69,7 +47,7 @@
     const card = el("article", "pj-card reveal");
     card.dataset.tags = JSON.stringify(tags);
 
-    card.appendChild(figure(p, n));
+    if (p.image) card.appendChild(photo(p, n));
 
     const body = el("div", "pj-body");
     body.appendChild(el("p", "pj-meta", "PRJ-" + String(n).padStart(3, "0") + "  ·  " + p.context + "  ·  " + yearRange(p)));
@@ -165,13 +143,7 @@
     cards.forEach(function (card) {
       const match = !tag || JSON.parse(card.dataset.tags).indexOf(tag) !== -1;
       card.hidden = !match;
-      if (match) {
-        shown++;
-        if (tag !== undefined && card.classList.contains("is-in") && !reduceMotion) {
-          // replay the animation so filtering feels like flipping drawings
-          if (window.SITE.replayMedia) window.SITE.replayMedia(card);
-        }
-      }
+      if (match) shown++;
     });
     status.textContent = "Showing " + shown + " of " + cards.length + (tag ? " tagged " + tag : "") + " · newest first";
     if (fromCard) bar.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });

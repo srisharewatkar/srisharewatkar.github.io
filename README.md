@@ -18,11 +18,7 @@ Same steps in `data/projects/`. Projects also have:
   existing ones so projects group together; new ones appear automatically.
 - `tools`: chips for software/tools used.
 - `specs`: rows for the spec table, `["Label", "Value"]`.
-- `animation`: an animated figure file, e.g. `"animations/drs.svg"`
-  (SVG, GIF, WebP, MP4 or WebM). It plays when the card scrolls into view.
-  **See [animations/README.md](animations/README.md) to make your own.**
-- `image`: a photo/render path, shown in black & white (used if there's no animation).
-- With neither, `animations/_placeholder.svg` is shown.
+- `image`: a photo/render path, shown in black & white on the card and project page. Optional.
 
 ### Write a project's page
 Clicking a project card opens `project.html?p=<name>`, where `<name>` is the
@@ -62,8 +58,8 @@ button; the site starts in their system's light/dark setting.
 | `js/content.js` | Loads and checks the data files, sorts by date |
 | `js/experience.js` | Builds the experience cards |
 | `js/projects.js` | Builds the project sheets and tag filter |
-| `animations/` | One animated SVG per project figure + template + guide |
-| `js/drafting.js` | Invert toggle, scroll reveals, name lettering, starts figure animations |
+| `animations/` | Animated project drawings (kept, but not currently shown on the site) |
+| `js/drafting.js` | Invert toggle, scroll reveals, name lettering |
 | `js/script.js` | Sidebar toggle |
 | `css/style.css` | All styling |
 | `docs/` | Resume PDF |

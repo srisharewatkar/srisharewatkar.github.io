@@ -15,11 +15,7 @@
      tools     Optional chips for tools / software used
      specs     Optional spec table rows, each ["Label", "Value"]
      image     Optional photo/render path, e.g. "images/wing.jpg"
-               (shown in black & white). Used when there's no animation.
-     animation Optional animated figure: an .svg, .gif, .webp, .mp4 or .webm
-               file, e.g. "animations/my-part.svg". It starts playing when
-               the card scrolls into view. See animations/README.md.
-               With no animation and no image, a placeholder is shown.
+               (shown in black & white).
      link      Optional: { label: "Read more", url: "content/project1.html" }
 
    RULES: wrap text in "double quotes", write a double quote inside text
@@ -36,5 +32,4 @@ addProject({
   specs: [
     ["Result", "Something measurable"],
   ],
-  animation: "animations/_placeholder.svg",
 });

@@ -1,7 +1,9 @@
 # Animations
 
-Every project card's figure is a file in this folder. A project picks one with
-`animation: "animations/<file>"` in its data file (`data/projects/*.js`).
+**Not currently used:** the site no longer shows these drawings on the project
+cards or project pages. The files, and the `animation:` lines in
+`data/projects/*.js`, are kept in case they're wanted again; the notes below
+describe how they worked.
 
 | File | Used by |
 | --- | --- |
@@ -33,8 +35,7 @@ change the project's `animation:` line. Any `.svg`, `.gif`, `.webp`, `.mp4` or
 `.webm` works.
 
 ## What the site does for you
-- Starts the animation when the card scrolls into view, and replays it when
-  someone filters by tag.
+- Starts the animation when the figure scrolls into view on the project's page.
 - Draw in **black on a white or transparent background**: white blends into
   the paper, and dark mode flips the ink to white automatically.
 - The figure box is **5 : 3** (e.g. 1000 × 600). Other shapes are letterboxed.

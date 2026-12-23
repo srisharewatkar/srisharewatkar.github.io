@@ -62,22 +62,21 @@
   const meta = document.querySelector('meta[name="description"]');
   if (meta) meta.setAttribute("content", p.summary);
 
-  /* ---------- Header: title, summary, figure, spec table ---------- */
+  /* ---------- Header: title, summary, photo (if any), spec table ---------- */
   const a = SITE.year(p.start), b = SITE.year(p.end);
   root.appendChild(el("p", "pj-meta", number + "  ·  " + p.context + "  ·  " + (a === b ? a : a + "–" + b)));
   root.appendChild(el("h1", "wp-title", p.title));
   root.appendChild(el("p", "wp-lead", p.summary));
 
-  const top = el("div", "wp-top reveal");
-  const fig = el("figure", "pj-fig");
-  const src = p.animation || p.image || "animations/_placeholder.svg";
-  const isVideo = /\.(mp4|webm)$/i.test(src);
-  const media = el(isVideo ? "video" : "img", p.animation || !p.image ? "pj-anim" : "pj-photo");
-  if (isVideo) { media.muted = true; media.loop = true; media.playsInline = true; } else { media.alt = ""; }
-  media.setAttribute("data-src", src);
-  media.setAttribute("aria-hidden", "true");
-  fig.appendChild(media);
-  top.appendChild(fig);
+  const top = el("div", "wp-top reveal" + (p.image ? " has-photo" : ""));
+  if (p.image) {
+    const fig = el("figure", "pj-fig");
+    const img = el("img", "pj-photo");
+    img.src = p.image;
+    img.alt = p.title;
+    fig.appendChild(img);
+    top.appendChild(fig);
+  }
   const side = el("div", "wp-side");
   if (p.specs && p.specs.length) side.appendChild(table(p.specs, "pj-spec"));
   if (p.tools && p.tools.length) {
