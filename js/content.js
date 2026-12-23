@@ -7,9 +7,13 @@
 (function () {
   const SITE = (window.SITE = { experiences: [], projects: [], errors: [] });
 
+  // "?v=..." from the script tag in the HTML, passed on to every file loaded
+  // here, so browsers fetch new copies after an update (see bump-version.js)
+  const VERSION = new URL(document.currentScript.src).search;
+
   function fileName() {
     const s = document.currentScript && document.currentScript.src;
-    return s ? decodeURIComponent(s.split("/").slice(-2).join("/")) : "unknown file";
+    return s ? decodeURIComponent(s.split("?")[0].split("/").slice(-2).join("/")) : "unknown file";
   }
 
   /* ---------- Dates ----------
@@ -76,14 +80,14 @@
   window.addEventListener("error", function (e) {
     if (e.filename && /\/data\/(experiences|projects|writeups)\//.test(e.filename)) {
       const kind = /\/experiences\//.test(e.filename) ? "experiences" : "projects";
-      SITE.errors.push({ kind: kind, msg: decodeURIComponent(e.filename.split("/").slice(-2).join("/")) + " line " + e.lineno + ": " + e.message });
+      SITE.errors.push({ kind: kind, msg: decodeURIComponent(e.filename.split("?")[0].split("/").slice(-2).join("/")) + " line " + e.lineno + ": " + e.message });
     }
   });
 
   /* ---------- Load everything in order ---------- */
   function load(src, kind) {
     const s = document.createElement("script");
-    s.src = src;
+    s.src = src + VERSION;
     s.async = false; // keeps execution in insertion order
     if (kind) s.onerror = function () {
       SITE.errors.push({ kind: kind, msg: src + " is listed in _list.js but the file was not found" });

@@ -43,10 +43,14 @@ write-up in `data/writeups/<name>.js` (same file name).
   problem (missing field, unreadable date, typo with line number, or a file
   listed but not found).
 
+### Before publishing a change
+Run `node bump-version.js`, then commit and push. It changes the `?v=...` on the
+file links so returning visitors don't see new pages with old saved styles.
+
 ### Colors and fonts
 All theme colors and fonts are at the top of `css/style.css` under `:root`:
 light (paper cards on a black page) and dark (all black), with cyan and mauve accents. Visitors switch with the **Invert**
-button; the site starts in their system's light/dark setting.
+button; the site starts in light mode and remembers their choice.
 
 ## File map
 | Path | What it is |

@@ -9,7 +9,7 @@
 /* =====================================================================
    THEME TOKENS: change colors and fonts here
    Light = drafting-paper sheets and cards on a black page (default)
-   Dark  = everything white ink on black ("Invert" button, or system dark mode)
+   Dark  = everything white ink on black ("Invert" button)
    The page always uses the black set, a little lighter in light mode. There, the elements listed in
    the first rule switch to the paper set, along with everything inside them.
    Accents: #1985A1 pacific cyan (main), #7D6F86 dusty mauve (experience);
