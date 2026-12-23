@@ -10,6 +10,8 @@
      { table: [["Head", "Head"], ["cell", "cell"]] }
      { formula: "F = m × a" }
      { image: "images/projects/photo.jpg", caption: "What it shows", height: 420 }
+     { images: [{ src: "images/projects/a.jpg", alt: "Side view" },
+                { src: "images/projects/b.jpg", alt: "Top view" }], caption: "Side by side" }
    In any text: _{sub}  ^{sup}  [link text](https://example.com)
 
    report      Optional public PDF, e.g. "docs/wind-tunnel.pdf" (docs/reports/ is private)

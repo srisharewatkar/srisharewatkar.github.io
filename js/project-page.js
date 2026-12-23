@@ -105,6 +105,17 @@
 
   /* ---------- Write-up ---------- */
   const art = el("article", "wp-body");
+  // A picture that opens full size when clicked
+  function picture(src, alt) {
+    const link = el("a"), img = el("img");
+    link.href = img.src = src;
+    link.target = "_blank";
+    link.rel = "noopener";
+    img.alt = (alt || "Picture") + " (opens full size)";
+    img.loading = "lazy";
+    link.appendChild(img);
+    return link;
+  }
   let figure = 0;
   (w.sections || []).forEach(function (s) {
     const sec = el("section");
@@ -120,11 +131,16 @@
         sec.appendChild(l);
       } else if (x.image) {
         const f = el("figure", "wp-fig");
-        const img = el("img");
-        img.src = x.image;
-        img.alt = x.alt || x.caption || "";
-        if (x.height) img.style.maxHeight = x.height + "px";
-        f.appendChild(img);
+        const pic = picture(x.image, x.alt || x.caption);
+        if (x.height) pic.firstChild.style.maxHeight = x.height + "px";
+        f.appendChild(pic);
+        f.appendChild(el("figcaption", null, "Fig. " + (++figure) + (x.caption ? ". " + x.caption : "")));
+        sec.appendChild(f);
+      } else if (x.images) { // several pictures side by side
+        const f = el("figure", "wp-fig");
+        const row = el("div", "wp-fig-row");
+        x.images.forEach(function (i) { row.appendChild(picture(i.src, i.alt || x.caption)); });
+        f.appendChild(row);
         f.appendChild(el("figcaption", null, "Fig. " + (++figure) + (x.caption ? ". " + x.caption : "")));
         sec.appendChild(f);
       }

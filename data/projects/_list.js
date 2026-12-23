@@ -13,6 +13,10 @@
    To hide a project without deleting it, put // in front of its line.
    ===================================================================== */
 window.PROJECT_FILES = [
+  "race-car-aerodynamics.js",
+  "parking-assist.js",
+  "pool-line-tensioner.js",
+  "elderly-mobility-aid.js",
   "quick-release-fixtures.js",
   "complaint-dashboard.js",
   "drag-reduction-system.js",

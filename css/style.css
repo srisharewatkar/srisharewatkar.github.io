@@ -928,6 +928,10 @@ svg { color: var(--ink); }
 .wp-table th { font-family: var(--font-tech); font-weight: 400; background: var(--panel); }
 .wp-fig { margin: 1.5rem 0; }
 .wp-fig img { display: block; max-width: 100%; margin: 0 auto; border: 1px solid var(--ink); background: #fff; }
+.wp-fig-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: .75rem; align-items: center; }
+.wp-fig-row img { width: 100%; }
+.wp-fig a { display: block; }
+.wp-fig a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .wp-fig figcaption { margin-top: .6rem; font-size: .85rem; color: var(--ink-2); text-align: center; }
 .wp-report iframe { width: 100%; height: 75vh; border: var(--stroke) solid var(--ink); background: #fff; margin: .5rem 0 1rem; }
 .wp-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3.5rem; border-top: var(--stroke) solid var(--ink); padding-top: 1.25rem; }
