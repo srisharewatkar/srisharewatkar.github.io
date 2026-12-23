@@ -34,6 +34,4 @@ addWriteup({
       "A stiffer wand, a marked measuring spot and a more stable mixture would all help. The convection currents themselves would make a good fluid dynamics project.",
     ]},
   ],
-  report: "docs/reports/soap-film-interference.pdf",
-  reportNote: "One correction: the report counts a thickness change of λ/n for each dark band. Because light crosses the film twice, it should be λ/2n, as shown above, so the report's rates in nm/s should be halved. The steady trend is unaffected.",
 });

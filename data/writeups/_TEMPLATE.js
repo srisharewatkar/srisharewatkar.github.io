@@ -12,7 +12,7 @@
      { image: "images/projects/photo.jpg", caption: "What it shows", height: 420 }
    In any text: _{sub}  ^{sup}  [link text](https://example.com)
 
-   report      Optional PDF, e.g. "docs/reports/wind-tunnel.pdf"
+   report      Optional public PDF, e.g. "docs/wind-tunnel.pdf" (docs/reports/ is private)
    reportNote  Optional sentence shown above the PDF */
 
 addWriteup({
@@ -21,5 +21,5 @@ addWriteup({
     { heading: "What I did", body: ["How it worked."] },
     { heading: "Results", body: ["What came out of it."] },
   ],
-  // report: "docs/reports/my-project.pdf",
+  // report: "docs/my-project.pdf",
 });

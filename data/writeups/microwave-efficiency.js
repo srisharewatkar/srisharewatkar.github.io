@@ -29,5 +29,4 @@ addWriteup({
       { list: ["I assumed the oven really delivered its rated 800 W.", "The beaker absorbed heat that I didn't measure, and some was lost while moving it.", "The method ignores the heat used to evaporate water.", "An infrared thermometer would make readings faster and safer.", "I'd like to test oils, proteins and sugars, different cavity shapes, and other ways of cooking."] },
     ]},
   ],
-  report: "docs/reports/microwave-efficiency.pdf",
 });

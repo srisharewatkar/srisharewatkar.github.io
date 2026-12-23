@@ -34,6 +34,4 @@ addWriteup({
     ]},
     { heading: "My role", body: ["I led the concept, and worked on experiments, testing and the report with a team of five."] },
   ],
-  report: "docs/reports/transparent-wood.pdf",
-  reportNote: "One correction: the report gives the covered panel's current and power in amps and watts. They should be milliamps and milliwatts, as shown above.",
 });

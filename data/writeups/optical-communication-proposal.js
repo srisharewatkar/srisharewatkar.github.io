@@ -34,5 +34,4 @@ addWriteup({
       { table: [["Risk", "Backup plan"], ["Hot air distorts the beam's twist", "Measure crosstalk at each repetition rate and keep the channels at least 3 apart"], ["Turbulence breaks chaos synchronization", "Rely on switching between twists as the key"], ["The filament beam damages the modulators", "Keep it off them with the mirror coupler"], ["A 2 m bench isn't a kilometer link", "Report how results scale, and plan an outdoor test"], ["High-power laser safety", "Enclosed beam, interlocks, goggles and ventilation"]] },
     ]},
   ],
-  report: "docs/reports/optical-communication-proposal.pdf",
 });

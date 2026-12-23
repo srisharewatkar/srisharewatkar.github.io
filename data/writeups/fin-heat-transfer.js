@@ -27,6 +27,4 @@ addWriteup({
       "Longer rods gave more consistent results. Next time we'd heat the rods in place, add thermocouples and shield them from drafts.",
     ]},
   ],
-  report: "docs/reports/fin-heat-transfer.pdf",
-  reportNote: "One correction: the standard error for aluminum should be about 26 W/mK, not 12.8 as in the report's t-test. The conclusion doesn't change.",
 });

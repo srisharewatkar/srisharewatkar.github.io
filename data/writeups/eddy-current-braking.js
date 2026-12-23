@@ -33,5 +33,4 @@ addWriteup({
       "Thicker, wider and more conductive metal all brake a magnet more, as the theory says. With more time, we'd use solid sheets instead of foil, more metals than two, and magnets of different strengths but equal weight.",
     ]},
   ],
-  report: "docs/reports/eddy-current-braking.pdf",
 });

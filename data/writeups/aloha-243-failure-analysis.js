@@ -18,5 +18,4 @@ addWriteup({
       "We drew on the [NTSB accident report AAR-89/03](https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR8903.pdf) and the [FAA's lessons-learned page](https://www.faa.gov/lessons_learned/transport_airplane/accidents/N73711). The photos and drawings in the poster come from the sources it cites.",
     ]},
   ],
-  report: "docs/reports/aloha-243-failure-analysis.pdf",
 });

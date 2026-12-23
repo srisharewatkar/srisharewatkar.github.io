@@ -34,5 +34,4 @@ addWriteup({
       { list: ["The tire constants are assumptions. Fitting them to real stint data would be the biggest improvement.", "The model ignores traffic, dirty air, overtaking, safety cars, flags and retirements.", "Track temperature and humidity also affect tire wear.", "Real strategists run Monte Carlo simulations of thousands of races, which would turn one answer into a set of probabilities."] },
     ]},
   ],
-  report: "docs/reports/f1-race-strategy.pdf",
 });

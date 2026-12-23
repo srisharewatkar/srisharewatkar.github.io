@@ -25,9 +25,10 @@ Clicking a project card opens `project.html?p=<name>`, where `<name>` is the
 project's file name without `.js`. The page shows the card's details plus the
 write-up in `data/writeups/<name>.js` (same file name).
 - Copy `data/writeups/_TEMPLATE.js` to start one. There's no list to update.
-- Photos and graphs go in `images/projects/`, PDFs in `docs/reports/`.
-- Remove the `report:` line to stop showing a PDF, and delete the file too:
-  anything in this repository is public.
+- Photos and graphs go in `images/projects/`.
+- `docs/reports/` is private: git ignores it, so PDFs there stay on your
+  computer. To publish one, put it in `docs/` and add a `report:` line.
+  Anything in this repository is public.
 - Renaming a project's file changes its page address.
 
 ### Good to know
