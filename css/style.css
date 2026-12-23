@@ -17,7 +17,7 @@
    Every text/background pair here is at least 4.5:1 (WCAG AA); recheck if
    you change one.
    ===================================================================== */
-:root[data-theme="light"] :is(#navsidebarContainer, .sheet, .xp-card, .pj-card, .pj-filters) {
+:root[data-theme="light"] :is(.sheet, .xp-card, .pj-card, .pj-filters) {
   --paper:      #f2eee3;
   --paper-2:    #ebe6d8;   /* cards */
   --panel:      #DED4CF;   /* small boxes: filter, job info, table labels */
@@ -108,9 +108,12 @@ i { font-size: x-large !important; }
    SIDEBAR / NAV
    ===================================================================== */
 nav { top: 0; }
-/* the phone bar is dark in both themes, so its menu icon must stay light */
-:root[data-theme="light"] #mobileNav .navbar-toggler-icon { filter: brightness(0) invert(1); }
-.navbar-toggler { border-color: var(--ink-2); }
+/* the menus sit on the dark page in both themes, so the menu icon must stay light */
+:root[data-theme="light"] .navbar-toggler-icon { filter: brightness(0) invert(1); }
+/* same thin square line as the Invert button */
+.navbar-toggler { border: var(--stroke) solid var(--ink); border-radius: 0; }
+.navbar-toggler:focus { box-shadow: none; }
+.navbar-toggler:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 .navbar {
   --bs-navbar-color: var(--ink-2);
@@ -123,11 +126,9 @@ nav { top: 0; }
 #navsidebarContainer {
   height: 100vh;
   transition: all 0.3s ease-in-out;
-  background: var(--grain), var(--paper);
-  border-right: 4px solid var(--accent-line);
+  background: transparent; /* same surface as the page */
 }
 
-#navsidebarContainer h4,
 .navbar-brand {
   font-family: var(--font-letter);
   font-weight: 700;
@@ -151,29 +152,35 @@ nav { top: 0; }
 }
 .nav-link:hover { text-decoration: underline; text-decoration-thickness: 3px; }
 
-/* side menu: paper in light mode, black in dark mode */
-#navsidebarContainer { flex-wrap: nowrap; overflow-y: auto; padding: .5rem 6px; }
+/* side menu: sits directly on the page, no fill or edge, links centered.
+   --nav-w sets its width; the page content starts right after it
+   with no padding of its own, so the menu has equal space on both sides. */
+@media (min-width: 768px) {
+  #wrapper { --nav-w: 7.5rem; --nav-w-small: 4.75rem; }
+  #navsidebarContainer { width: var(--nav-w); }
+  #maincont { margin-left: var(--nav-w); padding-left: 0 !important; } /* beats px-md-4 */
+  #navsidebarContainer.col-md-1 { width: var(--nav-w-small); } /* collapsed to icons */
+  #maincont.offset-md-1 { margin-left: var(--nav-w-small); }
+}
+#navsidebarContainer { flex-wrap: nowrap; overflow: hidden auto; scrollbar-width: thin; scrollbar-gutter: stable both-edges; padding: 0; }
+/* the auto margins center the button, links and Invert as one group */
+.nav-toggle { margin-top: auto; padding: 1rem 0 .75rem; }
 #navsidebarContainer .navbar-toggler { padding-inline: .4rem; }
-#navsidebarContainer h4 { max-width: 100%; letter-spacing: .04em; }
-.navsidebar { width: 100%; flex-shrink: 0; }
-.navsidebar .navbar-nav { width: 100%; border-top: 1px solid var(--ink); }
-.navsidebar .nav-item { border-bottom: 1px solid var(--ink); }
+.navsidebar { width: 100%; flex-shrink: 0; margin-bottom: auto; padding-bottom: 1rem; }
 .navsidebar .nav-link {
   display: flex;
+  flex-direction: column; /* icon above its label */
   align-items: center;
-  gap: .5rem;
-  padding: .7rem .75rem;
+  gap: .3rem;
+  padding: .5rem 0;
+  font-size: .7rem;
+  text-align: center;
   color: var(--ink);
 }
 .navsidebar .nav-link i { font-size: 1.1rem !important; line-height: 1; }
-.navsidebar .nav-link:hover { background: var(--accent); color: var(--on-accent); text-decoration: none; }
-.navsidebar .nav-link:focus-visible { outline: 3px solid var(--ink); outline-offset: -4px; box-shadow: none; }
-.navsidebar .text-center .nav-link { justify-content: center; padding-inline: 0; } /* icons only */
-.navsidebar .theme-toggle--icon { padding: .3rem .1rem; }
-@media (min-width: 768px) and (max-width: 1199px) {
-  .navsidebar .nav-link { font-size: .75rem; letter-spacing: .02em; gap: .35rem; padding-inline: .3rem; }
-  #navsidebarContainer h4 { font-size: .9rem; }
-}
+.navsidebar .theme-toggle { padding-inline: .5rem; }
+.navsidebar .nav-link:hover { color: var(--accent-ink); }
+.navsidebar .nav-link:focus-visible { outline: 3px solid var(--ink); outline-offset: -2px; box-shadow: none; }
 
 .theme-toggle {
   font-family: var(--font-tech);
